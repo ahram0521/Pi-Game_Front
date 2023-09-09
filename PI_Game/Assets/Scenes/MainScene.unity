@@ -6137,7 +6137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 2051520913}
-  sceneName: ShopScene
+  sceneName: StoreScene
 --- !u!1 &2051767718
 GameObject:
   m_ObjectHideFlags: 0

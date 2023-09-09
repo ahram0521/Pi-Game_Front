@@ -10,6 +10,12 @@
 **/[Ll]ogs/
 **/[Uu]ser[Ss]ettings/
 #
+**/Assets/Anime_Backgrounds/
+**/Assets/GUI PRO Kit - Casual Game/
+#
+**/Assets/Anime_Backgrounds.meta
+**/Assets/GUI PRO Kit - Casual Game.meta
+#
 **/.vscode/
 Assembly-CSharp.csproj
 Assembly-CSharp-Editor.csproj

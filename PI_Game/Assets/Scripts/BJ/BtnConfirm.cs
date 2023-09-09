@@ -18,7 +18,7 @@ public class BtnConfirm : MonoBehaviour
 
     bool Open()
     {
-        GameObject.Find("Canvas").transform.Find("PopupConfirm").gameObject.SetActive(true);
+        GameObject.Find("StoreCanvas").transform.Find("PopupConfirm").gameObject.SetActive(true);
         return true;
     }
 }

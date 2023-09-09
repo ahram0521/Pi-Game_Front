@@ -5,9 +5,21 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+  - enabled: 0
+    path: Assets/Anime_Backgrounds/Demo/DemoScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/CreateAccount.unity
+    guid: d5efdb0da414049f89589131688f2623
+  - enabled: 1
+    path: Assets/Scenes/MainScene.unity
+    guid: 480f923064ae84c47a289c0b370eb11e
+  - enabled: 1
+    path: Assets/Scenes/GameScene.unity
+    guid: 675bd75d14555324eb101340cae28c3d
+  - enabled: 1
+    path: Assets/Scenes/StoreScene.unity
+    guid: fdc646f800bcf8c4aa5fd60e2a5e4013
   m_configObjects:
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: 7bfff681b6138684eb30805075208548, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 880ff1b5458c07640a0e691c0d57b956, type: 2}

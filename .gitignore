@@ -10,8 +10,10 @@
 **/[Ll]ogs/
 **/[Uu]ser[Ss]ettings/
 #
-.vscode
-.vsconfig
+**/.vscode/
+Assembly-CSharp.csproj
+Assembly-CSharp-Editor.csproj
+PI_Game.sln
 
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data

@@ -16,7 +16,7 @@ public class BtnTab : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        
     }
 
     public void OnClick()
@@ -33,15 +33,15 @@ public class BtnTab : MonoBehaviour
                 kpTxtObj.GetComponent<TextMeshProUGUI>().color = new Color32(255, 255, 255, 255);
                 bgTxtObj.GetComponent<TextMeshProUGUI>().color = new Color32(117, 169, 240, 255);
                 underObjPos.x = -245;
-                GameObject.Find("Canvas").transform.Find("SvBgList").gameObject.SetActive(false);
-                GameObject.Find("Canvas").transform.Find("SvKeypadList").gameObject.SetActive(true);
+                GameObject.Find("StoreCanvas").transform.Find("SvBgList").gameObject.SetActive(false);
+                GameObject.Find("StoreCanvas").transform.Find("SvKeypadList").gameObject.SetActive(true);
                 break;
             case "Background":
                 bgTxtObj.GetComponent<TextMeshProUGUI>().color = new Color32(255, 255, 255, 255);
                 kpTxtObj.GetComponent<TextMeshProUGUI>().color = new Color32(117, 169, 240, 255);
                 underObjPos.x = 245;
-                GameObject.Find("Canvas").transform.Find("SvKeypadList").gameObject.SetActive(false);
-                GameObject.Find("Canvas").transform.Find("SvBgList").gameObject.SetActive(true);
+                GameObject.Find("StoreCanvas").transform.Find("SvKeypadList").gameObject.SetActive(false);
+                GameObject.Find("StoreCanvas").transform.Find("SvBgList").gameObject.SetActive(true);
                 break;
         }
 

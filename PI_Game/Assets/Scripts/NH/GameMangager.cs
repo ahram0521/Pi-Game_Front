@@ -345,7 +345,7 @@ public class GameManager : MonoBehaviour
 
     public void GoToHomeScene()
     {
-        SceneManager.LoadScene("HomeScene_test");
+        SceneManager.LoadScene("MainScene");
     }
 
     public void PauseGame()

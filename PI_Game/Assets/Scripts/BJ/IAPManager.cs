@@ -48,7 +48,7 @@ public class IAPManager : MonoBehaviour, IStoreListener
     {
         Debug.LogError($"유니티 IAP 초기화 실패 {error}");
 
-        GameObject.Find("Canvas").transform.Find("PopupFail").gameObject.SetActive(true);
+        GameObject.Find("StoreCanvas").transform.Find("PopupFail").gameObject.SetActive(true);
         GameObject popupObj = GameObject.Find("PopupFail").transform.Find("TxtSubtitle").gameObject;
         popupObj.GetComponent<TextMeshProUGUI>().text = "IAP Initialization Fail";
     }
@@ -56,7 +56,7 @@ public class IAPManager : MonoBehaviour, IStoreListener
     public void OnInitializeFailed(InitializationFailureReason error, string message)
     {
         Debug.LogError($"유니티 IAP 초기화 실패 {error} {message}");
-        GameObject.Find("Canvas").transform.Find("PopupFail").gameObject.SetActive(true);
+        GameObject.Find("StoreCanvas").transform.Find("PopupFail").gameObject.SetActive(true);
         GameObject popupObj = GameObject.Find("PopupFail").transform.Find("TxtSubtitle").gameObject;
         popupObj.GetComponent<TextMeshProUGUI>().text = message;
     }
@@ -64,7 +64,7 @@ public class IAPManager : MonoBehaviour, IStoreListener
     public void OnPurchaseFailed(Product product, PurchaseFailureReason reason)
     {
         Debug.LogWarning($"구매 실패 - {product.definition.id}, {reason}");
-        GameObject.Find("Canvas").transform.Find("PopupFail").gameObject.SetActive(true);
+        GameObject.Find("StoreCanvas").transform.Find("PopupFail").gameObject.SetActive(true);
         GameObject popupObj = GameObject.Find("PopupFail").transform.Find("TxtSubtitle").gameObject;
         popupObj.GetComponent<TextMeshProUGUI>().text = reason.ToString();
     }
@@ -74,7 +74,7 @@ public class IAPManager : MonoBehaviour, IStoreListener
         var product = args.purchasedProduct;
 
         Debug.Log($"구매 성공 - ID : {product.definition.id}");
-        GameObject.Find("Canvas").transform.Find("PopupComplete").gameObject.SetActive(true);
+        GameObject.Find("StoreCanvas").transform.Find("PopupComplete").gameObject.SetActive(true);
 
         if (product.definition.id == itemRemoveAdsId) {
             Debug.Log("Remove Ads 구매 완료");
@@ -95,51 +95,23 @@ public class IAPManager : MonoBehaviour, IStoreListener
             txtObj.GetComponent<TextMeshProUGUI>().color = new Color32(0, 68, 125, 255);
         }
 
-        if (product.hasReceipt) {
-            var receiptDict = Json.Deserialize(product.receipt) as Dictionary<string, object>;
-            string payload = (string)receiptDict["Payload"];
+        // if (product.hasReceipt) {
+        //     var receiptDict = Json.Deserialize(product.receipt) as Dictionary<string, object>;
+        //     string payload = (string)receiptDict["Payload"];
 
-            var payloadDict = Json.Deserialize(payload) as Dictionary<string, object>;
-            string json = (string)payloadDict["json"];
+        //     var payloadDict = Json.Deserialize(payload) as Dictionary<string, object>;
+        //     string json = (string)payloadDict["json"];
 
-            var result = Json.Deserialize(json) as Dictionary<string, object>;
+        //     var result = Json.Deserialize(json) as Dictionary<string, object>;
 
-            string orderId = result["orderId"] as string;
-            string productId = result["productId"] as string;
-            long purchaseTime = (long)result["purchaseTime"];
-            int purchaseState = (int)(long)result["purchaseState"];
-            string developerPayload = result["developerPayload"] as string;
-            string purchaseToken = result["purchaseToken"] as string;
+        //     string orderId = result["orderId"] as string;
+        //     string productId = result["productId"] as string;
+        //     long purchaseTime = (long)result["purchaseTime"];
+        //     int purchaseState = (int)(long)result["purchaseState"];
+        //     string developerPayload = result["developerPayload"] as string;
+        //     string purchaseToken = result["purchaseToken"] as string;
 
-            Debug.Log("Order ID: " + orderId);
-        }
-
-        // if (product.hasReceipt)
-        // {
-        //     var validator = new CrossPlatformValidator(GooglePlayTangle.Data(), AppleTangle.Data(), Application.identifier);
-
-        //     try
-        //     {
-        //         var result = validator.Validate(product.receipt);
-        //         foreach (IPurchaseReceipt productReceipt in result)
-        //         {
-        //             GooglePlayReceipt googlePlayReceipt = productReceipt as GooglePlayReceipt;
-        //             if (googlePlayReceipt != null)
-        //             {
-        //                 if (null != googlePlayReceipt) {
-        //                     Debug.Log($"Product ID : {googlePlayReceipt.productID}");
-        //                     Debug.Log($"Purchase date : {googlePlayReceipt.purchaseDate.ToLocalTime()}");
-        //                     Debug.Log($"Transaction ID : {googlePlayReceipt.transactionID}");
-        //                     Debug.Log($"Purchase token : {googlePlayReceipt.purchaseToken}");
-        //                 }
-        //             }
-        //         }
-        //     }
-        //     catch (IAPSecurityException)
-        //     {
-        //         Debug.LogError("Invalid receipt");
-        //         return PurchaseProcessingResult.Complete;
-        //     }
+        //     Debug.Log("Order ID: " + orderId);
         // }
 
         return PurchaseProcessingResult.Complete;

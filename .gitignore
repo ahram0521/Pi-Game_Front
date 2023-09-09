@@ -10,18 +10,6 @@
 **/[Ll]ogs/
 **/[Uu]ser[Ss]ettings/
 #
-**/[Aa]ssets/Adaptive Performance/
-**/[Aa]ssets/Anime_Backgrounds/
-**/[Aa]ssets/GUI PRO Kit - Casual Game/
-**/[Aa]ssets/TextMesh Pro/
-**/[Aa]ssets/TutorialInfo/
-#
-**/[Aa]ssets/Adaptive Performance.meta
-**/[Aa]ssets/Anime_Backgrounds.meta
-**/[Aa]ssets/GUI PRO Kit - Casual Game.meta
-**/[Aa]ssets/TextMesh Pro.meta
-**/[Aa]ssets/TutorialInfo.meta
-#
 .vscode
 .vsconfig
 

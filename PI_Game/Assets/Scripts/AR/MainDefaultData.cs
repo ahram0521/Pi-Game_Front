@@ -1,12 +1,17 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class MyDefaultData : MonoBehaviour
 {
-    public Constants.CountryData myCountry;
+    public GameObject apiRequestComponent;
+    public AllCountryList myCountry;
     public CountryList countryList;
+
     private ImagePathChanger imagePathChanger;
+    private DateTime lastUpdate;
+    private DataManager.UserInfo myData;
 
     // Start is called before the first frame update
     void Start()
@@ -14,19 +19,20 @@ public class MyDefaultData : MonoBehaviour
         // DataManager 싱글톤 인스턴스에 접근
         DataManager dataManager = DataManager.Instance;
 
-        DataManager.UserInfo myData = (DataManager.UserInfo)dataManager.userInfo;
+        myData = (DataManager.UserInfo)dataManager.userInfo;
+
+        imagePathChanger = GetComponent<ImagePathChanger>();
 
         countryList = CountryList.instance;
+
+        lastUpdate = DateTime.Now;
 
         if (countryList != null)
         {
             myCountry = countryList.GetCountryByCode(myData.userFlag);
-            SetMyCountryName();
-            SetMyCountryRank();
 
-            imagePathChanger = GetComponent<ImagePathChanger>();
-            // 이미지 경로 변경 함수 호출
-            imagePathChanger.ChangeImagePath(Constants.FlagImagePath + myCountry.code, null);
+            SetCountryScore();
+            SetMyCountryScore();
         }
         else
         {
@@ -42,27 +48,44 @@ public class MyDefaultData : MonoBehaviour
         {
             DataManager dataManager = DataManager.Instance;
 
-            dataManager.SetDefaultData();
+            dataManager.SetUserInfo();
         }
-    }
 
-    // 사용자의 국가명 세팅 
-    public TextMeshProUGUI CountryName;
-    void SetMyCountryName()
-    {
-        CountryName.text = myCountry.name;
-
-        if (CountryName.text.Length > 6)
+        // 10분마다 랭킹 업데이트 
+        if (lastUpdate.AddMinutes(10) <= DateTime.Now)
         {
-            CountryName.text = myCountry.name.Substring(0, 5) + "..";
+            SetCountryScore();
+            SetMyCountryScore();
+
+            lastUpdate = DateTime.Now;
         }
     }
 
-    public TextMeshProUGUI CountryRank;
-    void SetMyCountryRank()
+    private void SetMyCountryScore()
     {
-        string rankWithSuffix = CountryList.instance.GetNumberWithSuffix(myCountry.rank);
-        CountryRank.text = rankWithSuffix;
+        // imageComponent 초기화
+        Image imageComponentFlag = GameObject.Find("UserCountryFlag").GetComponent<Image>();
+        TextMeshProUGUI textComponentName = GameObject.Find("UserCountryName").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI textComponentRank = GameObject.Find("UserCountryRank").GetComponent<TextMeshProUGUI>();
+
+        // API 데이터 조회 
+        APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
+        apiRequest.myCountryCd = myData.userFlag;
+
+        apiRequest.SendCountryListAPIReuqestData("SendMyCountryScoreAPIRequest", (responseData) => {
+            MainRankMy[] myCountryScore = JsonHelper.FromJson<MainRankMy>(responseData);
+
+            foreach (MainRankMy myCntry in myCountryScore)
+            {
+                string countryName = CountryList.instance.GetCountryByCode(myCntry.cntryCd).cdNm;
+
+                // 이미지 경로 변경 함수 호출
+                imagePathChanger.ChangeImagePath("CountryFlag/Icon_Flag_" + myCntry.cntryCd, imageComponentFlag);
+
+                textComponentName.text = countryName.Length > 6 ? countryName.Substring(0, 5) + ".." : countryName;
+                textComponentRank.text = GetNumberWithSuffix(1);
+            }
+        });
     }
 
     // 현재 시간이 자정인지 체크하는 함수
@@ -76,5 +99,84 @@ public class MyDefaultData : MonoBehaviour
         TimeSpan timeDifference = midnight - currentTime;
 
         return timeDifference.TotalSeconds < 60; // 60초 이내라면 자정이라고 간주
+    }
+
+    private void SetCountryScore()
+    {
+        // API 데이터 조회 
+        APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
+
+        apiRequest.SendCountryListAPIReuqestData("SendCountryScoreAPIRequest", (responseData) => {
+            MainRank[] countryScore = JsonHelper.FromJson<MainRank>(responseData);
+
+            SetCountryRankImage(countryScore);
+            SetCountryRankText(countryScore);
+        });
+    }
+
+    // ranking 숫자 받아와서 해당하는 번째의 국가이미지 가져오기 
+    private void SetCountryRankImage(MainRank[] countryRank)
+    {
+        int ranking = 1;
+        foreach (MainRank targetCntry in countryRank)
+        {
+            // imageComponent 초기화
+            GameObject imageComponentObject = GameObject.Find("MainRankCountry_" + ranking);
+            Image imageComponent = imageComponentObject.GetComponent<Image>();
+
+            string iconType = ranking > 3 ? "Sad_" : "Happy_";
+            string finalImagePath = "CountryFlagCircle/Icon_" + iconType + targetCntry.cntryCd;
+
+            // 이미지 경로 변경 함수 호출
+            imagePathChanger.ChangeImagePath(finalImagePath, imageComponent);
+
+            ranking++;
+        }
+    }
+
+    private void SetCountryRankText(MainRank[] countryRank)
+    {
+        int ranking = 1;
+        foreach (MainRank targetCntry in countryRank)
+        {
+            GameObject textComponentObject = GameObject.Find("MainRankCountryName_" + ranking);
+            TextMeshProUGUI textComponent = textComponentObject.GetComponent<TextMeshProUGUI>();
+
+            textComponent.text = CountryList.instance.GetCountryByCode(targetCntry.cntryCd).cdNm;
+
+            ranking++;
+        }
+    }
+
+    // 순위 뒤에 번째 표시 붙여주는 함수 
+    private string GetNumberWithSuffix(int number)
+    {
+        string strNum = number.ToString();
+
+        // 11, 12, 13은 항상 "th" 접미사
+        if (number >= 11 && number <= 13)
+        {
+            return strNum + "th";
+        }
+
+        string suffix;
+
+        switch (number % 10)
+        {
+            case 1:
+                suffix = "st";
+                break;
+            case 2:
+                suffix = "nd";
+                break;
+            case 3:
+                suffix = "rd";
+                break;
+            default:
+                suffix = "th";
+                break;
+        }
+
+        return strNum + suffix;
     }
 }

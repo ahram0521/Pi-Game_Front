@@ -4,7 +4,7 @@ using TMPro;
 
 public class RankDefaultData : MonoBehaviour
 {
-    public Constants.CountryData myCountry;
+    public AllCountryList myCountry;
     private ImagePathChanger imagePathChanger;
     private DataManager.UserInfo myData; // 중복 선언 삭제
 

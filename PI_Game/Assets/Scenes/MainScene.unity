@@ -171,7 +171,7 @@ GameObject:
   - component: {fileID: 42607170}
   - component: {fileID: 42607169}
   m_Layer: 5
-  m_Name: 4th_name
+  m_Name: MainRankCountryName_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -216,7 +216,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: country name
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
   m_sharedMaterial: {fileID: 5568139486216784236, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
@@ -439,7 +439,7 @@ GameObject:
   - component: {fileID: 81290284}
   - component: {fileID: 81290283}
   m_Layer: 5
-  m_Name: 7th_name
+  m_Name: MainRankCountryName_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -484,7 +484,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: country name
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
   m_sharedMaterial: {fileID: 5568139486216784236, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
@@ -572,9 +572,8 @@ GameObject:
   - component: {fileID: 89823976}
   - component: {fileID: 89823978}
   - component: {fileID: 89823977}
-  - component: {fileID: 89823979}
   m_Layer: 5
-  m_Name: rank3CountryName
+  m_Name: MainRankCountryName_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -696,20 +695,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 89823975}
   m_CullTransparentMesh: 1
---- !u!114 &89823979
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 89823975}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbc5a2220900c4921b3c2a70f02af332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ranking: 3
-  countryNameArea: {fileID: 89823977}
 --- !u!1 &99309585
 GameObject:
   m_ObjectHideFlags: 0
@@ -1212,6 +1197,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   button: {fileID: 260719193}
   sceneName: GameScene
+--- !u!1 &261716240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 261716242}
+  - component: {fileID: 261716241}
+  m_Layer: 5
+  m_Name: APIRequsetComponent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &261716241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261716240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63f55b7c1c38f4ec7b739aab2056b34b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  myCountryCd: 
+--- !u!4 &261716242
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261716240}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &267297866
 GameObject:
   m_ObjectHideFlags: 0
@@ -1332,7 +1362,7 @@ GameObject:
   - component: {fileID: 391998847}
   - component: {fileID: 391998846}
   m_Layer: 5
-  m_Name: contry_5
+  m_Name: MainRankCountry_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1377,7 +1407,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ea41ad5c2fbcb92488e3885fb2a839f2, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1406,9 +1436,8 @@ GameObject:
   - component: {fileID: 560865479}
   - component: {fileID: 560865481}
   - component: {fileID: 560865480}
-  - component: {fileID: 560865482}
   m_Layer: 5
-  m_Name: contry_1
+  m_Name: MainRankCountry_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1453,7 +1482,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4ab5e0f8d64eebd47aed4bd171b11ea3, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1471,20 +1500,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 560865478}
   m_CullTransparentMesh: 1
---- !u!114 &560865482
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 560865478}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78db6d6f4921242c48d07965987ac089, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ranking: 1
-  imageComponent: {fileID: 560865480}
 --- !u!1 &590326770
 GameObject:
   m_ObjectHideFlags: 0
@@ -1632,7 +1647,7 @@ GameObject:
   - component: {fileID: 599090867}
   - component: {fileID: 599090866}
   m_Layer: 5
-  m_Name: contry_6
+  m_Name: MainRankCountry_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1677,7 +1692,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ea41ad5c2fbcb92488e3885fb2a839f2, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1706,9 +1721,8 @@ GameObject:
   - component: {fileID: 620622919}
   - component: {fileID: 620622921}
   - component: {fileID: 620622920}
-  - component: {fileID: 620622922}
   m_Layer: 5
-  m_Name: rank1CountryName
+  m_Name: MainRankCountryName_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1830,20 +1844,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 620622918}
   m_CullTransparentMesh: 1
---- !u!114 &620622922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 620622918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbc5a2220900c4921b3c2a70f02af332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ranking: 1
-  countryNameArea: {fileID: 620622920}
 --- !u!1 &632862422
 GameObject:
   m_ObjectHideFlags: 0
@@ -2062,9 +2062,8 @@ GameObject:
   - component: {fileID: 724251678}
   - component: {fileID: 724251680}
   - component: {fileID: 724251679}
-  - component: {fileID: 724251681}
   m_Layer: 5
-  m_Name: contry_2
+  m_Name: MainRankCountry_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2109,7 +2108,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3f69f8b6a5ef49a4587856bc8aef28a5, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2127,20 +2126,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 724251677}
   m_CullTransparentMesh: 1
---- !u!114 &724251681
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 724251677}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78db6d6f4921242c48d07965987ac089, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ranking: 2
-  imageComponent: {fileID: 724251679}
 --- !u!1 &735703939
 GameObject:
   m_ObjectHideFlags: 0
@@ -2585,7 +2570,7 @@ GameObject:
   - component: {fileID: 910946289}
   - component: {fileID: 910946288}
   m_Layer: 5
-  m_Name: country_ranking
+  m_Name: UserCountryRank
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2719,7 +2704,7 @@ GameObject:
   - component: {fileID: 911905919}
   - component: {fileID: 911905918}
   m_Layer: 5
-  m_Name: contry_4
+  m_Name: MainRankCountry_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2764,7 +2749,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ea41ad5c2fbcb92488e3885fb2a839f2, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2867,15 +2852,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 925454666216665775, guid: 5ab522e33ea104092a80e08ea8da2ead, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -680.55835
       objectReference: {fileID: 0}
     - target: {fileID: 925454666216665775, guid: 5ab522e33ea104092a80e08ea8da2ead, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -915.3164
       objectReference: {fileID: 0}
     - target: {fileID: 925454666216665775, guid: 5ab522e33ea104092a80e08ea8da2ead, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -30.200342
       objectReference: {fileID: 0}
     - target: {fileID: 925454666216665775, guid: 5ab522e33ea104092a80e08ea8da2ead, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2883,15 +2868,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 925454666216665775, guid: 5ab522e33ea104092a80e08ea8da2ead, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 925454666216665775, guid: 5ab522e33ea104092a80e08ea8da2ead, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 925454666216665775, guid: 5ab522e33ea104092a80e08ea8da2ead, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 925454666216665775, guid: 5ab522e33ea104092a80e08ea8da2ead, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2909,6 +2894,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 6910124621842628390, guid: 5ab522e33ea104092a80e08ea8da2ead, type: 3}
+      propertyPath: apiRequestComponent
+      value: 
+      objectReference: {fileID: 261716240}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3053,9 +3042,8 @@ GameObject:
   - component: {fileID: 1169483628}
   - component: {fileID: 1169483630}
   - component: {fileID: 1169483629}
-  - component: {fileID: 1169483631}
   m_Layer: 5
-  m_Name: rank2CountryName
+  m_Name: MainRankCountryName_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3177,20 +3165,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1169483627}
   m_CullTransparentMesh: 1
---- !u!114 &1169483631
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1169483627}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbc5a2220900c4921b3c2a70f02af332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ranking: 2
-  countryNameArea: {fileID: 1169483629}
 --- !u!1 &1177503193
 GameObject:
   m_ObjectHideFlags: 0
@@ -3353,7 +3327,7 @@ GameObject:
   - component: {fileID: 1311888356}
   - component: {fileID: 1311888355}
   m_Layer: 5
-  m_Name: 6th_name
+  m_Name: MainRankCountryName_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3398,7 +3372,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: country name
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
   m_sharedMaterial: {fileID: 5568139486216784236, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
@@ -3636,9 +3610,8 @@ GameObject:
   - component: {fileID: 1319283123}
   - component: {fileID: 1319283125}
   - component: {fileID: 1319283124}
-  - component: {fileID: 1319283126}
   m_Layer: 5
-  m_Name: contry_3
+  m_Name: MainRankCountry_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3683,7 +3656,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: cf03fb3c29979a442afc569478d19232, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3701,20 +3674,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1319283122}
   m_CullTransparentMesh: 1
---- !u!114 &1319283126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1319283122}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78db6d6f4921242c48d07965987ac089, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ranking: 3
-  imageComponent: {fileID: 1319283124}
 --- !u!1 &1370240447
 GameObject:
   m_ObjectHideFlags: 0
@@ -3727,7 +3686,7 @@ GameObject:
   - component: {fileID: 1370240450}
   - component: {fileID: 1370240449}
   m_Layer: 5
-  m_Name: contry_7
+  m_Name: MainRankCountry_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3772,7 +3731,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ea41ad5c2fbcb92488e3885fb2a839f2, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4075,7 +4034,7 @@ GameObject:
   - component: {fileID: 1545172959}
   - component: {fileID: 1545172958}
   m_Layer: 5
-  m_Name: flag
+  m_Name: UserCountryFlag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4120,7 +4079,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0da3b6c1a719249859abb2864ad75d6b, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4225,7 +4184,7 @@ GameObject:
   - component: {fileID: 1577675565}
   - component: {fileID: 1577675564}
   m_Layer: 5
-  m_Name: 5th_name
+  m_Name: MainRankCountryName_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4270,7 +4229,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: country name
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
   m_sharedMaterial: {fileID: 5568139486216784236, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
@@ -4434,7 +4393,7 @@ GameObject:
   - component: {fileID: 1588504911}
   - component: {fileID: 1588504910}
   m_Layer: 5
-  m_Name: country_name
+  m_Name: UserCountryName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4735,7 +4694,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1674269825}
   m_Layer: 5
-  m_Name: profile
+  m_Name: UserProfile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5172,7 +5131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a46e07303ceaa45e8b1e7afb69ee9e69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainRanks: []
+  apiComponent: {fileID: 261716240}
 --- !u!114 &1788454644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5198,9 +5157,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c69bbc129dd754c17bf85eff18f44198, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  apiRequestComponent: {fileID: 261716240}
+  myCountry:
+    cdSeq: 0
+    cdGrp: 
+    cdNm: 
+    code: 
   countryList: {fileID: 0}
-  CountryName: {fileID: 1588504910}
-  CountryRank: {fileID: 910946288}
 --- !u!1 &1808291109
 GameObject:
   m_ObjectHideFlags: 0
@@ -5795,7 +5758,7 @@ GameObject:
   - component: {fileID: 1995785564}
   - component: {fileID: 1995785563}
   m_Layer: 5
-  m_Name: 8th_name
+  m_Name: MainRankCountryName_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5840,7 +5803,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: country name
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
   m_sharedMaterial: {fileID: 5568139486216784236, guid: 6ecbe1defc55a463ba1172f67f84844b, type: 2}
@@ -6150,7 +6113,7 @@ GameObject:
   - component: {fileID: 2051767721}
   - component: {fileID: 2051767720}
   m_Layer: 5
-  m_Name: contry_8
+  m_Name: MainRankCountry_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6195,7 +6158,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ea41ad5c2fbcb92488e3885fb2a839f2, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6355,3 +6318,4 @@ SceneRoots:
   - {fileID: 1165890704}
   - {fileID: 1788454639}
   - {fileID: 99309588}
+  - {fileID: 261716242}

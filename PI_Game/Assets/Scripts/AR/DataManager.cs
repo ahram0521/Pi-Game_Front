@@ -7,7 +7,7 @@ public class DataManager : MonoBehaviour
     private static DataManager instance;
 
     public object userInfo = null;
-    public object countryRank = null;
+    public object allCountryList = null;
 
     // 게임 내에서 공유할 데이터
     public int score = 0;
@@ -38,7 +38,7 @@ public class DataManager : MonoBehaviour
                 instance = singleton.AddComponent<DataManager>();
             }
 
-            SetDefaultData();
+            SetUserInfo();
 
             DontDestroyOnLoad(instance.gameObject);
         }
@@ -53,14 +53,8 @@ public class DataManager : MonoBehaviour
         }
     }
 
-    public void SetDefaultData()
-    {
-        SetUserInfo();
-        SetCountryRank("", "", 0);
-    }
-
     // 이하 데이터 관리 메서드 등 추가 가능
-    public void SetUserInfo(string uuid = "", string name = "Player 1", string countryCd = "US")
+    public void SetUserInfo(string uuid = "", string name = "Player 1", string countryCd = "IT")
     {
         if (uuid == "")
         {
@@ -75,14 +69,5 @@ public class DataManager : MonoBehaviour
         playerData.userScore = 102930;
 
         instance.userInfo = playerData;
-    }
-
-    private void SetCountryRank(string code, string name, int rank)
-    {
-        CountryList country = new CountryList();
-
-        country.SetCountry();
-
-        instance.countryRank = country;
     }
 }

@@ -20,11 +20,9 @@ public class RankDefaultData : MonoBehaviour
         SetMyName();
         SetMyRank();
 
-        CountryList countryList = CountryList.instance;
-
-        if (countryList != null)
+        if (dataManager.GetAllCountryList() != null)
         {
-            myCountry = countryList.GetCountryByCode(myData.userFlag);
+            myCountry = dataManager.GetCountryByCode(myData.userFlag);
 
             imagePathChanger = GetComponent<ImagePathChanger>();
             // 이미지 경로 변경 함수 호출

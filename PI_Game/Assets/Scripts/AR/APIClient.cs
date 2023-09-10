@@ -4,14 +4,19 @@ using System.Collections;
 
 public class APIRequest : MonoBehaviour
 {
-    public string myCountryCd;
-
     // 대리자 선언
     public delegate void APICallback(string responseData);
 
+    private string myCountryCd = null;
     private string apiURL = "http://localhost:8080/api/v1"; // API 엔드포인트 URL
+
     private APICallback callbackFunction;
     private bool isRequesting = false; // API 요청 중인지 여부를 추적하는 변수
+
+    public void SetMyCountryCd(string cntryCd)
+    {
+        myCountryCd = cntryCd;
+    }
 
     // API 요청 함수
     public void SendCountryListAPIReuqestData(string apiName, APICallback callback)

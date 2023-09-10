@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
-public class CreateAccount : MonoBehaviour
+public class AccountDeafultData : MonoBehaviour
 {
     public TextMeshProUGUI myName;
     public TextMeshProUGUI myCountry;

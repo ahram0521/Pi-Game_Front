@@ -1,17 +1,18 @@
 ﻿using UnityEngine;
-using System;
-using System.Collections.Generic;
 
 public static class JsonHelper
 {
     public static T[] FromJson<T>(string json)
     {
+        // 응답 데이터가 여러 개일 때 
         if (json.Contains("\"data\":["))
         {
             Wrapper<T> dataJson = JsonUtility.FromJson<Wrapper<T>>(json);
 
             return dataJson.data;
-        } else
+        }
+        // 응답 데이터가 단일 일 때 
+        else
         {
             SingleWrapper<T> singleDataJson = JsonUtility.FromJson<SingleWrapper<T>>(json);
 

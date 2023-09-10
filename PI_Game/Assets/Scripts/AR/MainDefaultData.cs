@@ -6,37 +6,36 @@ using TMPro;
 public class MyDefaultData : MonoBehaviour
 {
     public GameObject apiRequestComponent;
-    public AllCountryList myCountry;
-    public CountryList countryList;
 
+    private AllCountryList myCountry;
     private ImagePathChanger imagePathChanger;
     private DateTime lastUpdate;
+    private DataManager dataManager;
     private DataManager.UserInfo myData;
 
     // Start is called before the first frame update
     void Start()
     {
         // DataManager 싱글톤 인스턴스에 접근
-        DataManager dataManager = DataManager.Instance;
+        dataManager = DataManager.Instance;
 
-        myData = (DataManager.UserInfo)dataManager.userInfo;
+        myData = (DataManager.UserInfo) dataManager.userInfo;
 
         imagePathChanger = GetComponent<ImagePathChanger>();
 
-        countryList = CountryList.instance;
-
         lastUpdate = DateTime.Now;
 
-        if (countryList != null)
+        if (dataManager.GetAllCountryList() != null)
         {
-            myCountry = countryList.GetCountryByCode(myData.userFlag);
+            Debug.Log("set datamanager");
+            myCountry = dataManager.GetCountryByCode(myData.userFlag);
 
             SetCountryScore();
             SetMyCountryScore();
         }
         else
         {
-            Debug.LogError("CountryList instance is null");
+            Debug.LogError("AllCountryList is null");
         }
     }
 
@@ -70,17 +69,19 @@ public class MyDefaultData : MonoBehaviour
 
         // API 데이터 조회 
         APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
-        apiRequest.myCountryCd = myData.userFlag;
+        apiRequest.SetMyCountryCd(myData.userFlag);
 
         apiRequest.SendCountryListAPIReuqestData("SendMyCountryScoreAPIRequest", (responseData) => {
+            Debug.Log("call mycountry list api");
             MainRankMy[] myCountryScore = JsonHelper.FromJson<MainRankMy>(responseData);
 
             foreach (MainRankMy myCntry in myCountryScore)
             {
-                string countryName = CountryList.instance.GetCountryByCode(myCntry.cntryCd).cdNm;
+                string countryName = dataManager.GetCountryByCode(myCntry.cntryCd).cdNm;
 
                 // 이미지 경로 변경 함수 호출
                 imagePathChanger.ChangeImagePath("CountryFlag/Icon_Flag_" + myCntry.cntryCd, imageComponentFlag);
+                imageComponentFlag.color = new Color32(255, 255, 255, 255);
 
                 textComponentName.text = countryName.Length > 6 ? countryName.Substring(0, 5) + ".." : countryName;
                 textComponentRank.text = GetNumberWithSuffix(1);
@@ -129,6 +130,7 @@ public class MyDefaultData : MonoBehaviour
 
             // 이미지 경로 변경 함수 호출
             imagePathChanger.ChangeImagePath(finalImagePath, imageComponent);
+            imageComponent.color = new Color32(255, 255, 255, 255);
 
             ranking++;
         }
@@ -142,7 +144,7 @@ public class MyDefaultData : MonoBehaviour
             GameObject textComponentObject = GameObject.Find("MainRankCountryName_" + ranking);
             TextMeshProUGUI textComponent = textComponentObject.GetComponent<TextMeshProUGUI>();
 
-            textComponent.text = CountryList.instance.GetCountryByCode(targetCntry.cntryCd).cdNm;
+            textComponent.text = dataManager.GetCountryByCode(targetCntry.cntryCd).cdNm;
 
             ranking++;
         }

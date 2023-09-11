@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 // 싱글톤 패턴을 사용하여 데이터 관리
 public class DataManager : MonoBehaviour
@@ -7,13 +8,8 @@ public class DataManager : MonoBehaviour
     private static DataManager instance;
 
     public object userInfo = null;
-    public object allCountryList = null;
-
-    // 게임 내에서 공유할 데이터
-    public int score = 0;
-    public string playerName = "Player";
-    // 인터넷 연결 여부 체크
-    public bool isConnectionFail = true;
+    private AllCountryList[] allCountryList;
+    private Dictionary<string, AllCountryList> allCountryDic;
 
     // 사용자의 기본 정보 
     public class UserInfo
@@ -39,6 +35,7 @@ public class DataManager : MonoBehaviour
             }
 
             SetUserInfo();
+            SetAllCountryList();
 
             DontDestroyOnLoad(instance.gameObject);
         }
@@ -69,5 +66,53 @@ public class DataManager : MonoBehaviour
         playerData.userScore = 102930;
 
         instance.userInfo = playerData;
+    }
+
+    public void SetAllCountryList()
+    {
+        // allCountryList 초기화
+        if (allCountryList == null)
+        {
+            GameObject apiComponent = GameObject.Find("APIRequestComponent");
+            if (apiComponent == null) return;
+
+            // API 데이터 조회 
+            APIRequest apiRequest = apiComponent.GetComponent<APIRequest>();
+
+            apiRequest.SendCountryListAPIReuqestData("SendCountryListAPIRequest", (responseData) => {
+                allCountryList = JsonHelper.FromJson<AllCountryList>(responseData);
+                allCountryDic = new Dictionary<string, AllCountryList>();
+
+                foreach (AllCountryList country in allCountryList)
+                {
+                    Debug.Log("api country :: " + country.code);
+                    allCountryDic.Add(country.code, country);
+                }
+            });
+        }
+    }
+
+    public AllCountryList[] GetAllCountryList()
+    {
+        return allCountryList;
+    }
+
+    public Dictionary<string, AllCountryList> GetAllCountryDic()
+    {
+        return allCountryDic;
+    }
+
+    // 특정 코드에 해당하는 국가 정보 가져오기
+    public AllCountryList GetCountryByCode(string code)
+    {
+        if (allCountryDic.ContainsKey(code))
+        {
+            return allCountryDic[code];
+        }
+        else
+        {
+            Debug.LogError("Country code not found: " + code);
+            return null;
+        }
     }
 }

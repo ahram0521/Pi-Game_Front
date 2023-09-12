@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Networking;
 using System.Collections;
+using System.Text;
 
 public class APIRequest : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class APIRequest : MonoBehaviour
 
     private string myCountryCd = null;
     private string apiURL = "http://localhost:8080/api/v1"; // API 엔드포인트 URL
+    private string bodyJSON = "";
 
     private APICallback callbackFunction;
     private bool isRequesting = false; // API 요청 중인지 여부를 추적하는 변수
@@ -16,6 +18,11 @@ public class APIRequest : MonoBehaviour
     public void SetMyCountryCd(string cntryCd)
     {
         myCountryCd = cntryCd;
+    }
+
+    public void SetAPIBodyData(string data)
+    {
+        bodyJSON = data;
     }
 
     // API 요청 함수
@@ -145,6 +152,48 @@ public class APIRequest : MonoBehaviour
         {
             // API 응답 처리
             string responseJSON = request.downloadHandler.text;
+
+            callbackFunction(responseJSON); // 응답 데이터를 콜백에 전달
+        }
+
+        // API 요청 완료 후 상태를 해제
+        isRequesting = false;
+    }
+
+
+    // 회원가입 정보 저장 
+    IEnumerator SendUserJoinAPIRequest()
+    {
+        // API 요청 중 상태를 설정
+        isRequesting = true;
+
+        string url = apiURL + "/user/join";
+
+        // UnityWebRequest 생성
+        UnityWebRequest request = new UnityWebRequest(url, "POST");
+        request.SetRequestHeader("Content-Type", "application/json"); // JSON 데이터라고 알려줌
+
+        // 요청 바디 데이터 설정
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(bodyJSON);
+        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        request.downloadHandler = new DownloadHandlerBuffer();
+
+        // API 요청 보내기
+        yield return request.SendWebRequest();
+
+        if (request.result != UnityWebRequest.Result.Success)
+        {
+            // 네트워크 오류 또는 HTTP 오류 처리
+            Debug.LogError("API 요청 오류: " + request.error);
+
+            callbackFunction(null); // null 데이터를 콜백에 전달
+        }
+        else
+        {
+            // API 응답 처리
+            string responseJSON = request.downloadHandler.text;
+
+            Debug.Log("responseJSON :: " + responseJSON);
 
             callbackFunction(responseJSON); // 응답 데이터를 콜백에 전달
         }

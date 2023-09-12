@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 3335755537380425657}
   - component: {fileID: 340916653540841133}
   - component: {fileID: 1854784034632927033}
-  - component: {fileID: 5884786720862588284}
   m_Layer: 5
   m_Name: CompleteSelectBtn
   m_TagString: Untagged
@@ -124,18 +123,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &5884786720862588284
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 858349542870763748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6f50d4ede99942fdb2936f8530af760, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1043091737526370576
 GameObject:
   m_ObjectHideFlags: 0

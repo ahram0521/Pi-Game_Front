@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
     private AdManager adManager;
     public Sprite[] keypadSprites;
     public Sprite[] themeSprites;
-    //private SoundManager soundManager;
+    private SoundManager soundManager;
 
     void Start()
     {
@@ -68,8 +68,6 @@ public class GameManager : MonoBehaviour
                 Image keypadImg = button.GetComponent<Image>();
                 keypadImg.sprite = keypadSprites[keypadSeq];
                 keypadImg.type = Image.Type.Sliced;
-
-                //button.GetComponent<Image>().sprite = keypadSprites[keypadSeq];
             }
         }
     }
@@ -153,6 +151,9 @@ public class GameManager : MonoBehaviour
 
     IEnumerator StartCountdown()
     {
+        soundManager = SoundManager.instance;
+        soundManager.PlayBGM("ingame");
+
         countObject.SetActive(true);
 
         for (int i = 3; i >= 1; i--)
@@ -167,9 +168,6 @@ public class GameManager : MonoBehaviour
         startObject.SetActive(false);
 
         gameStarted = true;
-
-        //soundManager = SoundManager.instance;
-        //soundManager.PlayBGM("ingame");
     }
 
     private void HighlightNextNumber()
@@ -193,7 +191,7 @@ public class GameManager : MonoBehaviour
 
         ProcessPlayerInput(number);
 
-        //soundManager.PlaySFX("keypad");
+        soundManager.PlaySFX("keypad");
     }
 
     private void StopHighlighting()
@@ -281,8 +279,8 @@ public class GameManager : MonoBehaviour
 
         shadowObject.SetActive(true);
 
-        // string userSeq = DataManager.Instance.userUUID;
-        string userSeq = "7";
+        int userSeqInt = DataManager.Instance.userInfo.userSeq;
+        string userSeq = userSeqInt.ToString();
 
         if (isTimeUp || hasFailedOnce)
         {
@@ -346,6 +344,7 @@ public class GameManager : MonoBehaviour
     public void GoToHomeScene()
     {
         SceneManager.LoadScene("MainScene");
+        soundManager.PlayBGM("main");
     }
 
     public void PauseGame()

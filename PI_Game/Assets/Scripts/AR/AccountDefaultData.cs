@@ -5,27 +5,42 @@ using TMPro;
 
 public class AccountDeafultData : MonoBehaviour
 {
-    public TextMeshProUGUI myName;
-    public TextMeshProUGUI myCountry;
-    public Button JoinBtn;
-    public string JoinValid;
-    public TextMeshProUGUI checkInternet;
-
-    protected DataManager dataManager;
-
-    public class newAccount
+    [System.Serializable]
+    public class SendUserApiData
     {
-        public string uuid;
-        public string name;
-        public string countryCd;
+        public string userNm;
+        public string cntryCd;
     }
 
-    private newAccount inputMyAccount;
+    public GameObject apiRequestComponent;
+
+    public TextMeshProUGUI myName;
+    public Text myCountry;
+    public Button JoinBtn;
+    public TextMeshProUGUI checkInternet;
+
+    private DataManager dataManager;
+
+    private SendUserApiData sendUserData;
+    private UserInfo loadedData;
 
     private void Start()
     {
         // DataManager 싱글톤 인스턴스에 접근
         dataManager = DataManager.Instance;
+
+        LoadUserDataPlayerPrefs();
+
+        if (loadedData != null)
+        {
+            //if (loadedData.userSeq > 0 && loadedData.uuid != null)
+            if (loadedData.userSeq > 0)
+            {
+                SceneManager.LoadScene("MainScene");
+
+                return;
+            }
+        }
 
         // 버튼의 클릭 이벤트에 함수 연결
         JoinBtn.onClick.AddListener(OnButtonClick);
@@ -36,38 +51,25 @@ public class AccountDeafultData : MonoBehaviour
         string nameVal = myName.text;
         string countryVal = myCountry.text;
 
+        Debug.Log("click button");
+
         if (nameVal == "" || countryVal == "")
         {
             return;
         }
 
-        inputMyAccount = new newAccount();
+        sendUserData = new SendUserApiData();
 
         // inputField에서 텍스트 값 가져오기
-        inputMyAccount.uuid = SystemInfo.deviceUniqueIdentifier;
-        inputMyAccount.name = myName.text;
-        inputMyAccount.countryCd = myCountry.text;
+        //sendUserData.userSeq = 0;
+        //sendUserData.uuid = SystemInfo.deviceUniqueIdentifier;
+        sendUserData.userNm = myName.text;
+        sendUserData.cntryCd = myCountry.text;
 
-        bool isValid = CreateGameAccount();
-
-        if (isValid)
-        {
-            Debug.Log("Processed Text: ");
-
-            // 전역 변수에 유저 정보 저장 
-            //dataManager.SetUserInfo(inputMyAccount.uuid, inputMyAccount.name, inputMyAccount.countryCd);
-
-            // 유효한 경우 씬 이동
-            SceneManager.LoadScene("MainScene");
-        }
-        else
-        {
-            Debug.Log("Invalid Text: ");
-            // 유효하지 않은 경우에 대한 처리
-        }
+        CreateGameAccount(sendUserData);
     }
 
-    private bool CreateGameAccount()
+    private void CreateGameAccount(SendUserApiData myAccount)
     {
         bool failInternet = Application.internetReachability == NetworkReachability.NotReachable;
 
@@ -75,10 +77,61 @@ public class AccountDeafultData : MonoBehaviour
 
         if (failInternet)
         {
-            return false;
+            Debug.Log("Invalid Text: ");
+            return;
         }
 
-        // DB에 데이터 insert 후 완료 여부 반환
-        return true;
+        string bodyJSON = JsonUtility.ToJson(myAccount);
+
+        // API 데이터 조회 
+        APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
+        apiRequest.SetAPIBodyData(bodyJSON);
+
+        apiRequest.SendCountryListAPIReuqestData("SendUserJoinAPIRequest", (responseData) =>
+        {
+            // data parsing 쪽 또 이상함
+            UserInfo[] accountInfo = JsonHelper.FromJson<UserInfo>(responseData);
+
+            foreach(UserInfo account in accountInfo)
+            {
+                Debug.Log("complete api request");
+
+                // PlayerPrefs 에 사용자 데이터 저장 
+                SetUserPlayerPrefs(account);
+
+                // 
+                dataManager.SetUserInfo();
+
+                break;
+            }
+
+            Debug.Log("Processed Text: ");
+
+            // 유효한 경우 씬 이동
+            SceneManager.LoadScene("MainScene");
+        });
+    }
+
+    private void SetUserPlayerPrefs(UserInfo accountInfo)
+    {
+        string accountJSON = JsonUtility.ToJson(accountInfo);
+        Debug.Log("accountJSON :: " + accountJSON);
+        PlayerPrefs.SetString("UserInfo", accountJSON);
+        PlayerPrefs.Save(); // 실제로 디스크에 저장하는 명령입니다. 호출하지 않으면 저장이 보장되지 않을 수 있습니다.
+    }
+
+    // PlayerPrefs에 저장된 사용자 정보가 있는지 체크 
+    private void LoadUserDataPlayerPrefs()
+    {
+        if (PlayerPrefs.HasKey("UserInfo"))
+        {
+            string json = PlayerPrefs.GetString("UserInfo");
+
+            if (json == "" || json == null) return;
+
+            loadedData = JsonUtility.FromJson<UserInfo>(json);
+
+            Debug.Log("get playerprefs :: " + json);
+        }
     }
 }

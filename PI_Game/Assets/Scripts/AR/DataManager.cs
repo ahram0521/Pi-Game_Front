@@ -1,24 +1,25 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+// 사용자의 기본 정보
+[System.Serializable]
+public class UserInfo
+{
+    public int userSeq;
+    public string userNm;
+    public string cntryCd;
+}
+
 // 싱글톤 패턴을 사용하여 데이터 관리
 public class DataManager : MonoBehaviour
 {
     // 싱글톤 인스턴스
     private static DataManager instance;
 
-    public object userInfo = null;
+    public UserInfo userInfo;
     private AllCountryList[] allCountryList;
     private Dictionary<string, AllCountryList> allCountryDic;
-
-    // 사용자의 기본 정보 
-    public class UserInfo
-    {
-        public string   uuid;
-        public string   userName;
-        public string   userFlag;
-        public int      userScore;
-    }
+    private UserInfo accountData;
 
     public void Awake()
     {
@@ -51,21 +52,19 @@ public class DataManager : MonoBehaviour
     }
 
     // 이하 데이터 관리 메서드 등 추가 가능
-    public void SetUserInfo(string uuid = "", string name = "Player 1", string countryCd = "IT")
+    public void SetUserInfo()
     {
-        if (uuid == "")
-        {
-            uuid = SystemInfo.deviceUniqueIdentifier;
+        if (PlayerPrefs.HasKey("UserInfo")) {
+            string json = PlayerPrefs.GetString("UserInfo");
+            accountData = JsonUtility.FromJson<UserInfo>(json);
         }
-        UserInfo playerData = new UserInfo();
 
-        // 단말기 uuid 정보 
-        playerData.uuid = uuid;
-        playerData.userName = name;
-        playerData.userFlag = countryCd;
-        playerData.userScore = 102930;
+        //if (accountData.uuid == "")
+        //{
+        //    accountData.uuid = SystemInfo.deviceUniqueIdentifier;
+        //}
 
-        instance.userInfo = playerData;
+        instance.userInfo = accountData;
     }
 
     public void SetAllCountryList()
@@ -85,7 +84,6 @@ public class DataManager : MonoBehaviour
 
                 foreach (AllCountryList country in allCountryList)
                 {
-                    Debug.Log("api country :: " + country.code);
                     allCountryDic.Add(country.code, country);
                 }
             });

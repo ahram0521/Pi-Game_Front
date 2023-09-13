@@ -49,6 +49,13 @@ public class BtnItem : MonoBehaviour
             case "Applying":
                 break;
             case "Purchased":
+                if (clickObj.transform.parent.parent.parent.name == "SvKeypadList") {
+                    StoreManager.settingInfo.data.keypadSeq = int.Parse(clickObj.tag);
+                } else if (clickObj.transform.parent.parent.parent.name == "SvBgList") {
+                    StoreManager.settingInfo.data.themeSeq = int.Parse(clickObj.tag);
+                }
+                StartCoroutine(APIManager.SendItemSetting());
+
                 Reset();
                 clickObj.GetComponent<Button>().interactable = false;
                 efctObj.gameObject.SetActive(true);

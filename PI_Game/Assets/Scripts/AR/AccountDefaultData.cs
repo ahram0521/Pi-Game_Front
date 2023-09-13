@@ -10,6 +10,7 @@ public class AccountDeafultData : MonoBehaviour
     {
         public string userNm;
         public string cntryCd;
+        public string uuid;
     }
 
     public GameObject apiRequestComponent;
@@ -61,8 +62,7 @@ public class AccountDeafultData : MonoBehaviour
         sendUserData = new SendUserApiData();
 
         // inputField에서 텍스트 값 가져오기
-        //sendUserData.userSeq = 0;
-        //sendUserData.uuid = SystemInfo.deviceUniqueIdentifier;
+        sendUserData.uuid = SystemInfo.deviceUniqueIdentifier;
         sendUserData.userNm = myName.text;
         sendUserData.cntryCd = myCountry.text;
 
@@ -89,7 +89,6 @@ public class AccountDeafultData : MonoBehaviour
 
         apiRequest.SendCountryListAPIReuqestData("SendUserJoinAPIRequest", (responseData) =>
         {
-            // data parsing 쪽 또 이상함
             UserInfo[] accountInfo = JsonHelper.FromJson<UserInfo>(responseData);
 
             foreach(UserInfo account in accountInfo)

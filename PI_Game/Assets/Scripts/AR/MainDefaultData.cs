@@ -69,24 +69,27 @@ public class MyDefaultData : MonoBehaviour
         TextMeshProUGUI textComponentName = GameObject.Find("UserCountryName").GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI textComponentRank = GameObject.Find("UserCountryRank").GetComponent<TextMeshProUGUI>();
 
+        string countryName = dataManager.GetCountryByCode(myData.cntryCd).cdNm;
+
+        // 이미지 경로 변경 함수 호출
+        imagePathChanger.ChangeImagePath("CountryFlag/Icon_Flag_" + myData.cntryCd, imageComponentFlag);
+        imageComponentFlag.color = new Color32(255, 255, 255, 255);
+
+        textComponentName.text = countryName.Length > 6 ? countryName.Substring(0, 5) + ".." : countryName;
+
         // API 데이터 조회 
         APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
         Debug.Log("cntryCd :: " + myData.cntryCd);
-        apiRequest.SetMyCountryCd(myData.cntryCd);
 
+        apiRequest.SetMyCountryCd(myData.cntryCd);
         apiRequest.SendCountryListAPIReuqestData("SendMyCountryScoreAPIRequest", (responseData) => {
             Debug.Log("call mycountry list api");
             MainRankMy[] myCountryScore = JsonHelper.FromJson<MainRankMy>(responseData);
 
             foreach (MainRankMy myCntry in myCountryScore)
             {
-                string countryName = dataManager.GetCountryByCode(myCntry.cntryCd).cdNm;
-
-                // 이미지 경로 변경 함수 호출
-                imagePathChanger.ChangeImagePath("CountryFlag/Icon_Flag_" + myCntry.cntryCd, imageComponentFlag);
-                imageComponentFlag.color = new Color32(255, 255, 255, 255);
-
-                textComponentName.text = countryName.Length > 6 ? countryName.Substring(0, 5) + ".." : countryName;
+                // API로 순위만 받아와서 세팅하기 (해당 국가에 순위가 아직 없을 수도 있음)
+                // TEMP DATA !!!!
                 textComponentRank.text = GetNumberWithSuffix(1);
             }
         });

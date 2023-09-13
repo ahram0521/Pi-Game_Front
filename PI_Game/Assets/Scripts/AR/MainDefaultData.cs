@@ -11,7 +11,7 @@ public class MyDefaultData : MonoBehaviour
     private ImagePathChanger imagePathChanger;
     private DateTime lastUpdate;
     private DataManager dataManager;
-    private DataManager.UserInfo myData;
+    private UserInfo myData;
 
     // Start is called before the first frame update
     void Start()
@@ -19,7 +19,7 @@ public class MyDefaultData : MonoBehaviour
         // DataManager 싱글톤 인스턴스에 접근
         dataManager = DataManager.Instance;
 
-        myData = (DataManager.UserInfo) dataManager.userInfo;
+        myData = dataManager.userInfo;
 
         imagePathChanger = GetComponent<ImagePathChanger>();
 
@@ -28,7 +28,8 @@ public class MyDefaultData : MonoBehaviour
         if (dataManager.GetAllCountryList() != null)
         {
             Debug.Log("set datamanager");
-            myCountry = dataManager.GetCountryByCode(myData.userFlag);
+            Debug.Log("mydata :: " + myData.cntryCd);
+            myCountry = dataManager.GetCountryByCode(myData.cntryCd);
 
             SetCountryScore();
             SetMyCountryScore();
@@ -47,7 +48,8 @@ public class MyDefaultData : MonoBehaviour
         {
             DataManager dataManager = DataManager.Instance;
 
-            dataManager.SetUserInfo();
+            //dataManager.SetUserInfo();
+            // 개인랭킹 객체 데이터 업데이트 처리 필요 
         }
 
         // 10분마다 랭킹 업데이트 
@@ -69,7 +71,8 @@ public class MyDefaultData : MonoBehaviour
 
         // API 데이터 조회 
         APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
-        apiRequest.SetMyCountryCd(myData.userFlag);
+        Debug.Log("cntryCd :: " + myData.cntryCd);
+        apiRequest.SetMyCountryCd(myData.cntryCd);
 
         apiRequest.SendCountryListAPIReuqestData("SendMyCountryScoreAPIRequest", (responseData) => {
             Debug.Log("call mycountry list api");

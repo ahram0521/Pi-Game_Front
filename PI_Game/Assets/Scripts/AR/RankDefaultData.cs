@@ -6,7 +6,7 @@ public class RankDefaultData : MonoBehaviour
 {
     public AllCountryList myCountry;
     private ImagePathChanger imagePathChanger;
-    private DataManager.UserInfo myData; // 중복 선언 삭제
+    private UserInfo myData; // 중복 선언 삭제
 
     // Start is called before the first frame update
     void Start()
@@ -15,14 +15,14 @@ public class RankDefaultData : MonoBehaviour
         DataManager dataManager = DataManager.Instance;
 
         // 중복 선언이 아니라 이미 클래스 레벨에서 선언한 변수에 대한 할당을 해야합니다.
-        myData = (DataManager.UserInfo)dataManager.userInfo;
+        myData = dataManager.userInfo;
 
         SetMyName();
         SetMyRank();
 
         if (dataManager.GetAllCountryList() != null)
         {
-            myCountry = dataManager.GetCountryByCode(myData.userFlag);
+            myCountry = dataManager.GetCountryByCode(myData.cntryCd);
 
             imagePathChanger = GetComponent<ImagePathChanger>();
             // 이미지 경로 변경 함수 호출
@@ -41,13 +41,14 @@ public class RankDefaultData : MonoBehaviour
     public TextMeshProUGUI MyName;
     void SetMyName()
     {
-        MyName.text = myData.userName;
+        MyName.text = myData.userNm;
     }
 
     // 사용자 게임 점수 세팅 
     public TextMeshProUGUI MyScore;
     void SetMyRank()
     {
-        MyScore.text = myData.userScore.ToString();
+        //MyScore.text = myData.score.ToString();
+        MyScore.text = "1000";
     }
 }

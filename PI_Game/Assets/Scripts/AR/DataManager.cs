@@ -8,6 +8,7 @@ public class UserInfo
     public int userSeq;
     public string userNm;
     public string cntryCd;
+    public string uuid;
 }
 
 // 싱글톤 패턴을 사용하여 데이터 관리
@@ -58,11 +59,6 @@ public class DataManager : MonoBehaviour
             string json = PlayerPrefs.GetString("UserInfo");
             accountData = JsonUtility.FromJson<UserInfo>(json);
         }
-
-        //if (accountData.uuid == "")
-        //{
-        //    accountData.uuid = SystemInfo.deviceUniqueIdentifier;
-        //}
 
         instance.userInfo = accountData;
     }

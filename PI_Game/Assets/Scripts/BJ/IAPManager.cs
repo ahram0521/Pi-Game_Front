@@ -101,11 +101,11 @@ public class IAPManager : MonoBehaviour, IStoreListener
         } else {
             Debug.Log("Item 구매 완료");
 
-            GameObject clickObj = GameObject.FindWithTag(product.definition.id);
-            GameObject efctObj = clickObj.transform.Find("FrameSelect").gameObject;
-            GameObject txtObj = clickObj.transform.Find("TxtPrice").gameObject;
+            GameObject targetObj = GameObject.FindWithTag(product.definition.id);
+            GameObject efctObj = targetObj.transform.Find("FrameSelect").gameObject;
+            GameObject txtObj = targetObj.transform.Find("TxtPrice").gameObject;
 
-            clickObj.transform.GetComponent<Image>().sprite = Resources.Load<Sprite>("Sprite/Frame_CardFrame03_Dim");
+            targetObj.transform.GetComponent<Image>().sprite = Resources.Load<Sprite>("Sprite/Frame_CardFrame03_Dim");
             txtObj.GetComponent<TextMeshProUGUI>().text = "Purchased";
             txtObj.GetComponent<TextMeshProUGUI>().font = Resources.Load<TMP_FontAsset>("Font/LilitaOne-Regular SDF");
             txtObj.GetComponent<TextMeshProUGUI>().fontSize = 55;

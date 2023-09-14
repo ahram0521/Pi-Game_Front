@@ -14,9 +14,11 @@ public class IAPManager : MonoBehaviour, IStoreListener
 
     private static IAPManager instance;
 
-    private static string itemRemoveAdsId = "1";
-    private static string[] itemKeyapdIds = {"101", "102", "103", "104", "105", "106", "107", "108", "109", "110"};
-    private static string[] itemBgIds = {"201", "202", "203", "204", "205", "206", "207", "208", "209", "210", "211", "212", "213", "214", "215", "216", "217", "218"};
+    private string itemRemoveAdsId = "1";
+    // private static string[] itemKeyapdIds = {"101", "102", "103", "104", "105", "106", "107", "108", "109", "110"};
+    private string[] itemKeyapdIds = {"101", "102", "103", "104", "105", "106", "107", "108", "109", "110"};
+    // private static string[] itemBgIds = {"201", "202", "203", "204", "205", "206", "207", "208", "209", "210", "211", "212", "213", "214", "215", "216", "217", "218"};
+    private string[] itemBgIds = {"201", "202", "203", "204", "205", "206", "207", "208", "209", "210", "211", "212", "213", "214", "215", "216", "217", "218"};
 
     private void InitUnityIAP()
     {
@@ -73,11 +75,26 @@ public class IAPManager : MonoBehaviour, IStoreListener
     {
         var product = args.purchasedProduct;
 
+        // int userSeqInt = DataManager.Instance.userInfo.userSeq;
+        // string userSeq = DataManager.Instance.userInfo.userSeq.ToString();
+        string userSeq = "47";
+        string productId = product.definition.id;
+        string productType = "AD";
+        if (Array.Exists(itemKeyapdIds, i => i.Equals(productId))) {
+            productType = "KP";
+        } else if (Array.Exists(itemBgIds, i => i.Equals(productId))) {
+            productType = "TM";
+        }
+
+        StartCoroutine(APIManager.SendPurchaseItem(userSeq, productType, productId));
+
         Debug.Log($"구매 성공 - ID : {product.definition.id}");
         GameObject.Find("StoreCanvas").transform.Find("PopupComplete").gameObject.SetActive(true);
 
         if (product.definition.id == itemRemoveAdsId) {
             Debug.Log("Remove Ads 구매 완료");
+
+            StartCoroutine(APIManager.SendRemoveAds());
 
             GameObject.Find("BtnAds").GetComponent<Button>().interactable = false;
             GameObject.Find("BtnAds").transform.Find("FrameHold").gameObject.SetActive(true);

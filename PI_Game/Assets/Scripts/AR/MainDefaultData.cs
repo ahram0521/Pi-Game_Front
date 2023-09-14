@@ -79,18 +79,18 @@ public class MyDefaultData : MonoBehaviour
 
         // API 데이터 조회 
         APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
-        Debug.Log("cntryCd :: " + myData.cntryCd);
 
         apiRequest.SetMyCountryCd(myData.cntryCd);
         apiRequest.SendCountryListAPIReuqestData("SendMyCountryScoreAPIRequest", (responseData) => {
-            Debug.Log("call mycountry list api");
             MainRankMy[] myCountryScore = JsonHelper.FromJson<MainRankMy>(responseData);
 
             foreach (MainRankMy myCntry in myCountryScore)
             {
-                // API로 순위만 받아와서 세팅하기 (해당 국가에 순위가 아직 없을 수도 있음)
-                // TEMP DATA !!!!
-                textComponentRank.text = GetNumberWithSuffix(1);
+                if (myCntry.ranking > 0)
+                {
+                    // API로 순위만 받아와서 세팅하기 (해당 국가에 순위가 아직 없을 수도 있음)
+                    textComponentRank.text = GetNumberWithSuffix(myCntry.ranking);
+                }
             }
         });
     }
@@ -139,6 +139,7 @@ public class MyDefaultData : MonoBehaviour
             imageComponent.color = new Color32(255, 255, 255, 255);
 
             ranking++;
+            if (ranking > 8) break;
         }
     }
 
@@ -153,6 +154,8 @@ public class MyDefaultData : MonoBehaviour
             textComponent.text = dataManager.GetCountryByCode(targetCntry.cntryCd).cdNm;
 
             ranking++;
+
+            if (ranking > 8) break;
         }
     }
 

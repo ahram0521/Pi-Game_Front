@@ -58,6 +58,7 @@ public class BtnItem : MonoBehaviour
 
                 Reset();
                 clickObj.GetComponent<Button>().interactable = false;
+                clickObj.transform.GetComponent<Image>().sprite = Resources.Load<Sprite>("Sprite/Frame_CardFrame03_Dim");
                 efctObj.gameObject.SetActive(true);
                 txtObj.GetComponent<TextMeshProUGUI>().text = "Applying";
                 txtObj.GetComponent<TextMeshProUGUI>().font = Resources.Load<TMP_FontAsset>("Font/LilitaOne-Regular Outline_Extended ASCII_120 SDF");

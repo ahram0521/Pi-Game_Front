@@ -139,6 +139,7 @@ public class StoreManager : MonoBehaviour
             GameObject txtObj = targetObj.transform.Find("TxtPrice").gameObject;
 
             targetObj.GetComponent<Button>().interactable = false;
+            targetObj.transform.GetComponent<Image>().sprite = Resources.Load<Sprite>("Sprite/Frame_CardFrame03_Dim");
             efctObj.gameObject.SetActive(true);
             txtObj.GetComponent<TextMeshProUGUI>().text = "Applying";
             txtObj.GetComponent<TextMeshProUGUI>().font = Resources.Load<TMP_FontAsset>("Font/LilitaOne-Regular Outline_Extended ASCII_120 SDF");

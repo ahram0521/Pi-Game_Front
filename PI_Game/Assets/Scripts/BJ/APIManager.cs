@@ -113,7 +113,7 @@ public class APIManager : MonoBehaviour
 
         string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"keypadSeq\": \"" + StoreManager.settingInfo.data.keypadSeq.ToString() + "\", \"themeSeq\": \"" + StoreManager.settingInfo.data.themeSeq.ToString() + "\"}";
 
-        UnityWebRequest request = new UnityWebRequest("http://localhost:8080/api/v1/setting/set", "POST");
+        UnityWebRequest request = new UnityWebRequest("http://localhost:8080/api/v1/setting/update", "PUT");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
         request.downloadHandler = new DownloadHandlerBuffer();

@@ -18,6 +18,7 @@ public class RankingDefaultData : MonoBehaviour
     private int myRank = 0;
     private int startY = -90;
     private int boxSpace = 180;
+    private DateTime lastUpdate;
 
     // Start is called before the first frame update
     void Start()
@@ -27,15 +28,48 @@ public class RankingDefaultData : MonoBehaviour
 
         // 중복 선언이 아니라 이미 클래스 레벨에서 선언한 변수에 대한 할당을 해야합니다.
         myData = dataManager.userInfo;
-        Debug.Log("cntryInfo :: " + myData.cntryCd);
         myCountry = dataManager.GetCountryByCode(myData.cntryCd);
 
         imagePathChanger = GetComponent<ImagePathChanger>();
+
+        lastUpdate = DateTime.Now;
 
         SetMyCountryScoreList();
 
         // 내 점수 세팅 
         SetMyScore();
+    }
+
+    private void Update()
+    {
+        // 자정이거나 마지막 업데이트에서 10분이 지난 경우 랭킹 업데이트
+        if (dataManager.IsMidnight() || lastUpdate.AddMinutes(1) <= DateTime.Now)
+        {
+            Debug.Log("update!!");
+
+            DestoryGameObject("RankingObject(Clone)");
+
+            SetMyCountryScoreList();
+            SetMyScore();
+
+            lastUpdate = DateTime.Now;
+        }
+    }
+
+    private void DestoryGameObject(string objectName)
+    {
+        // "ObjectName"이라는 이름을 가진 모든 GameObject를 찾아옵니다.
+        GameObject[] objects = GameObject.FindObjectsOfType<GameObject>();
+
+        foreach (GameObject obj in objects)
+        {
+            if (obj.name == objectName)
+            {
+                // 해당 이름을 가진 GameObject에 대한 처리를 수행합니다.
+                Destroy(obj);
+                Debug.Log("delete !");
+            }
+        }
     }
 
     private void SetMyScore()
@@ -51,8 +85,6 @@ public class RankingDefaultData : MonoBehaviour
 
         apiRequest.SendCountryListAPIReuqestData("SendMyCountryScoreListAPIRequest", (responseData) => {
             RankMy[] myScoreInfo = JsonHelper.FromJson<RankMy>(responseData);
-
-            Debug.Log("get my score info :: " + responseData);
 
             foreach (RankMy myScore in myScoreInfo)
             {
@@ -88,26 +120,25 @@ public class RankingDefaultData : MonoBehaviour
     private void SetMyScoreBottom()
     {
         GameObject myRankImageComponent = GameObject.Find("MedalOrSad");
+        Image myRankImage = myRankImageComponent.GetComponent<Image>();
+
         GameObject myRankTextComponent = GameObject.Find("MyRankText");
+        TextMeshProUGUI myRankText = myRankTextComponent.GetComponent<TextMeshProUGUI>();
+
+        myRankImage.color = new Color32(255, 255, 255, 0);
+        myRankText.text = "";
 
         if (myRank < 4)
         {
             string imageUrl = "RankMedal/Medal_Icon_" + (myRank > 0 ? myRank : "sad");
             Sprite sprite = Resources.Load<Sprite>(imageUrl);
-
-            Image myRankImage = myRankImageComponent.GetComponent<Image>();
+            
             myRankImage.sprite = sprite;
-
-            myRankImageComponent.SetActive(true);
-            myRankTextComponent.SetActive(false);
+            myRankImage.color = new Color32(255, 255, 255, 255);
         }
         else
         {
-            TextMeshProUGUI myRankText = myRankTextComponent.GetComponent<TextMeshProUGUI>();
             myRankText.text = myRank.ToString();
-
-            myRankTextComponent.SetActive(true);
-            myRankImageComponent.SetActive(false);
         }
     }
 
@@ -115,14 +146,12 @@ public class RankingDefaultData : MonoBehaviour
     {
         APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
 
-        string sendParam = "cntryCd=" + myData.cntryCd;
+        string sendParam = "cntryCd=" + "KR";
 
         apiRequest.SetAPIParameter(sendParam);
 
         apiRequest.SendCountryListAPIReuqestData("SendMyCountryScoreListAPIRequest", (responseData) => {
             RankMy[] myCntryScoreList = JsonHelper.FromJson<RankMy>(responseData);
-
-            Debug.Log("get api :: " + responseData);
             
             int userRank = 1;
             foreach (RankMy scoreList in myCntryScoreList)
@@ -143,7 +172,7 @@ public class RankingDefaultData : MonoBehaviour
             Debug.LogWarning("Prefab, sprites, and positions must be set.");
             yield break;
         }
-        Debug.Log("scoreUser :: " + scoreList.userSeq.ToString() + " // myUser :: " + myData.userSeq);
+
         if (scoreList.userSeq == myData.userSeq)
         {
             myRank = rank;
@@ -167,12 +196,9 @@ public class RankingDefaultData : MonoBehaviour
 
         if (rank < 4)
         {
-            Debug.Log("rank setting start");
             // Resource 폴더에서 이미지 로드
             string imageUrl = "RankMedal/Medal_Icon_" + rank;
             Sprite sprite = Resources.Load<Sprite>(imageUrl);
-
-            Debug.Log("imageurl :: " + imageUrl);
             // 이미지 설정
             rankMedalImage.sprite = sprite;
 
@@ -195,7 +221,6 @@ public class RankingDefaultData : MonoBehaviour
 
         int posX = 0;
         int posY = startY - (boxSpace * (rank - 1));
-        Debug.Log("rectHeight : " + rectHeight + " // boxSpace : " + boxSpace);
 
         Vector2 imagePos = new Vector2(posX, posY);
 

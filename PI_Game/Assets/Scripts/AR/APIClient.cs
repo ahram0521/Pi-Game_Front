@@ -199,8 +199,6 @@ public class APIRequest : MonoBehaviour
             // API 응답 처리
             string responseJSON = request.downloadHandler.text;
 
-            Debug.Log("responseJSON :: " + responseJSON);
-
             callbackFunction(responseJSON); // 응답 데이터를 콜백에 전달
         }
 

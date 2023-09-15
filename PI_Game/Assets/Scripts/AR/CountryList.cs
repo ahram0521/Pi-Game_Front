@@ -22,6 +22,16 @@ public class MainRankMy
 }
 
 [System.Serializable]
+public class RankMy
+{
+    public string cntryCd;
+    public int score;
+    public string userNm;
+    public int ranking;
+    public int userSeq;
+}
+
+[System.Serializable]
 public class AllCountryList
 {
     public int cdSeq;

@@ -77,7 +77,7 @@ public class IAPManager : MonoBehaviour, IStoreListener
 
         // int userSeqInt = DataManager.Instance.userInfo.userSeq;
         // string userSeq = DataManager.Instance.userInfo.userSeq.ToString();
-        string userSeq = "47";
+        // string userSeq = "47";
         string productId = product.definition.id;
         string productType = "AD";
         if (Array.Exists(itemKeyapdIds, i => i.Equals(productId))) {
@@ -86,7 +86,7 @@ public class IAPManager : MonoBehaviour, IStoreListener
             productType = "TM";
         }
 
-        StartCoroutine(APIManager.SendPurchaseItem(userSeq, productType, productId));
+        StartCoroutine(APIManager.SendPurchaseItem(StoreManager.userSeq, productType, productId));
 
         Debug.Log($"구매 성공 - ID : {product.definition.id}");
         GameObject.Find("StoreCanvas").transform.Find("PopupComplete").gameObject.SetActive(true);

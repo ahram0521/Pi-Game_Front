@@ -80,7 +80,6 @@ public class DataManager : MonoBehaviour
 
     public void SetAllCountryList()
     {
-        Debug.Log("Set all country ::");
         // allCountryList 초기화
         if (allCountryList == null)
         {
@@ -123,10 +122,8 @@ public class DataManager : MonoBehaviour
 
                 foreach (SettingInfo setting in mySettingInfo)
                 {
-                    settingInfo = setting;
+                    instance.settingInfo = setting;
                 }
-
-                instance.settingInfo = settingInfo;
             });
         }
     }

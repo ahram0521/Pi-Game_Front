@@ -30,6 +30,7 @@ public class DataManager : MonoBehaviour
     private static DataManager instance;
 
     public UserInfo userInfo;
+    public SettingInfo settingInfo;
     private AllCountryList[] allCountryList;
     private Dictionary<string, AllCountryList> allCountryDic;
     private UserInfo accountData;
@@ -70,6 +71,8 @@ public class DataManager : MonoBehaviour
         if (PlayerPrefs.HasKey("UserInfo")) {
             string json = PlayerPrefs.GetString("UserInfo");
             accountData = JsonUtility.FromJson<UserInfo>(json);
+
+            //SetSettingInfo(accountData.userSeq);
         }
 
         instance.userInfo = accountData;
@@ -77,6 +80,7 @@ public class DataManager : MonoBehaviour
 
     public void SetAllCountryList()
     {
+        Debug.Log("Set all country ::");
         // allCountryList 초기화
         if (allCountryList == null)
         {
@@ -88,12 +92,41 @@ public class DataManager : MonoBehaviour
 
             apiRequest.SendCountryListAPIReuqestData("SendCountryListAPIRequest", (responseData) => {
                 allCountryList = JsonHelper.FromJson<AllCountryList>(responseData);
+
                 allCountryDic = new Dictionary<string, AllCountryList>();
 
                 foreach (AllCountryList country in allCountryList)
                 {
                     allCountryDic.Add(country.code, country);
                 }
+            });
+        }
+    }
+
+    public void SetSettingInfo(int userSeq = 0)
+    {
+        userSeq = userSeq > 0 ? userSeq : userInfo.userSeq;
+
+        // settingInfo 초기화
+        if (settingInfo.userSeq == 0)
+        {
+            GameObject apiComponent = GameObject.Find("APIRequestComponent");
+            if (apiComponent == null) return;
+
+            // API 데이터 조회 
+            APIRequest apiRequest = apiComponent.GetComponent<APIRequest>();
+
+            apiRequest.SetMyUserSeq(userSeq);
+
+            apiRequest.SendCountryListAPIReuqestData("SendUserSettingAPIRequest", (responseData) => {
+                SettingInfo[] mySettingInfo = JsonHelper.FromJson<SettingInfo>(responseData);
+
+                foreach (SettingInfo setting in mySettingInfo)
+                {
+                    settingInfo = setting;
+                }
+
+                instance.settingInfo = settingInfo;
             });
         }
     }

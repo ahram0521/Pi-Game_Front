@@ -43,10 +43,8 @@ public class RankingDefaultData : MonoBehaviour
     private void Update()
     {
         // 자정이거나 마지막 업데이트에서 10분이 지난 경우 랭킹 업데이트
-        if (dataManager.IsMidnight() || lastUpdate.AddMinutes(1) <= DateTime.Now)
+        if (dataManager.IsMidnight() || lastUpdate.AddMinutes(10) <= DateTime.Now)
         {
-            Debug.Log("update!!");
-
             DestoryGameObject("RankingObject(Clone)");
 
             SetMyCountryScoreList();
@@ -146,7 +144,7 @@ public class RankingDefaultData : MonoBehaviour
     {
         APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
 
-        string sendParam = "cntryCd=" + "KR";
+        string sendParam = "cntryCd=" + myData.cntryCd;
 
         apiRequest.SetAPIParameter(sendParam);
 

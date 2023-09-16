@@ -24,19 +24,20 @@ public class ItemInfo
 }
 
 // 사용자 세팅 정보
-[System.Serializable]
-public class SettingResponse
-{
-    public int code;
-    public string httpStatus;
-    public string message;
-    public SettingInfo data;
-}
+// [System.Serializable]
+// public class SettingResponse
+// {
+//     public int code;
+//     public string httpStatus;
+//     public string message;
+//     public SettingInfo data;
+// }
 
 public class StoreManager : MonoBehaviour
 {
-    public static string userSeq = "47";
-    public static SettingResponse settingInfo;
+    // public static string userSeq = "47";
+    public static string userSeq = DataManager.Instance.userInfo.userSeq.ToString();
+    // public static SettingResponse settingInfo;
 
     // Start is called before the first frame update
     void Start()
@@ -112,15 +113,16 @@ public class StoreManager : MonoBehaviour
 
     IEnumerator InitializeApplying()
     {
-        yield return StartCoroutine(APIManager.GetUserSetting(userSeq, (response) => {
-            settingInfo = JsonUtility.FromJson<SettingResponse>(response);
-            if (settingInfo.code != 200) {
-                Debug.LogError(settingInfo.message);
-                SceneManager.LoadScene("MainScene");
-            }
-        }));
+        // yield return StartCoroutine(APIManager.GetUserSetting(userSeq, (response) => {
+        //     settingInfo = JsonUtility.FromJson<SettingResponse>(response);
+        //     if (settingInfo.code != 200) {
+        //         Debug.LogError(settingInfo.message);
+        //         SceneManager.LoadScene("MainScene");
+        //     }
+        // }));
 
-        string[] itemList = {settingInfo.data.keypadSeq.ToString(), settingInfo.data.themeSeq.ToString()};
+        // string[] itemList = {settingInfo.data.keypadSeq.ToString(), settingInfo.data.themeSeq.ToString()};
+        string[] itemList = {DataManager.Instance.settingInfo.keypadSeq.ToString(), DataManager.Instance.settingInfo.themeSeq.ToString()};
 
         foreach (string itemId in itemList)
         {
@@ -136,5 +138,7 @@ public class StoreManager : MonoBehaviour
             txtObj.GetComponent<TextMeshProUGUI>().fontSize = 55;
             txtObj.GetComponent<TextMeshProUGUI>().color = new Color32(80, 213, 0, 255);
         }
+
+        yield return true;
     }
 }

@@ -50,9 +50,6 @@ public class GameManager : MonoBehaviour
         int keypadSeq = DataManager.Instance.settingInfo.keypadSeq;
         int themeSeq = DataManager.Instance.settingInfo.themeSeq;
 
-        Debug.Log(keypadSeq);
-        Debug.Log(themeSeq);
-
         SetKeypad(keypadSeq - 101);
         SetTheme(themeSeq - 201);
     }

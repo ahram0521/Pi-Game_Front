@@ -50,9 +50,11 @@ public class BtnItem : MonoBehaviour
                 break;
             case "Purchased":
                 if (clickObj.transform.parent.parent.parent.name == "SvKeypadList") {
-                    StoreManager.settingInfo.data.keypadSeq = int.Parse(clickObj.tag);
+                    // StoreManager.settingInfo.data.keypadSeq = int.Parse(clickObj.tag);
+                    DataManager.Instance.settingInfo.keypadSeq = int.Parse(clickObj.tag);
                 } else if (clickObj.transform.parent.parent.parent.name == "SvBgList") {
-                    StoreManager.settingInfo.data.themeSeq = int.Parse(clickObj.tag);
+                    // StoreManager.settingInfo.data.themeSeq = int.Parse(clickObj.tag);
+                    DataManager.Instance.settingInfo.themeSeq = int.Parse(clickObj.tag);
                 }
                 StartCoroutine(APIManager.SendItemSetting());
 

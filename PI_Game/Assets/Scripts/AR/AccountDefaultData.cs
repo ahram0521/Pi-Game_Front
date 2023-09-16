@@ -34,9 +34,9 @@ public class AccountDeafultData : MonoBehaviour
 
         if (loadedData != null)
         {
-            //if (loadedData.userSeq > 0 && loadedData.uuid != null)
             if (loadedData.userSeq > 0)
             {
+                dataManager.SetAllCountryList();
                 SceneManager.LoadScene("MainScene");
 
                 return;
@@ -96,6 +96,7 @@ public class AccountDeafultData : MonoBehaviour
                 // PlayerPrefs 에 사용자 데이터 저장 
                 SetUserPlayerPrefs(account);
                 dataManager.SetUserInfo();
+                dataManager.SetSettingInfo();
 
                 break;
             }

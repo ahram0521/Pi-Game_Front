@@ -33,16 +33,6 @@ public class SettingResponse
     public SettingInfo data;
 }
 
-[System.Serializable]
-public class SettingInfo
-{
-    public int settingSeq;
-    public int userSeq;
-    public int keypadSeq;
-    public int themeSeq;
-    public string adsYn;
-}
-
 public class StoreManager : MonoBehaviour
 {
     public static string userSeq = "47";

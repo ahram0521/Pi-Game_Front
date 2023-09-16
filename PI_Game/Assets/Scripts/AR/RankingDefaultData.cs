@@ -65,7 +65,6 @@ public class RankingDefaultData : MonoBehaviour
             {
                 // 해당 이름을 가진 GameObject에 대한 처리를 수행합니다.
                 Destroy(obj);
-                Debug.Log("delete !");
             }
         }
     }

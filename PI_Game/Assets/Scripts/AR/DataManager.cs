@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -108,5 +109,16 @@ public class DataManager : MonoBehaviour
             Debug.LogError("Country code not found: " + code);
             return null;
         }
+    }
+
+    // 현재 시간이 자정인지 체크하는 함수
+    public bool IsMidnight()
+    {
+        DateTime currentTime = DateTime.Now;
+        DateTime midnight = currentTime.Date.AddDays(1).AddTicks(-1);
+
+        TimeSpan timeDifference = midnight - currentTime;
+
+        return timeDifference.TotalSeconds < 60; // 60초 이내라면 자정이라고 간주
     }
 }

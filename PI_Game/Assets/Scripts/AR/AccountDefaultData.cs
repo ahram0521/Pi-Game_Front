@@ -93,12 +93,8 @@ public class AccountDeafultData : MonoBehaviour
 
             foreach(UserInfo account in accountInfo)
             {
-                Debug.Log("complete api request");
-
                 // PlayerPrefs 에 사용자 데이터 저장 
                 SetUserPlayerPrefs(account);
-
-                // 
                 dataManager.SetUserInfo();
 
                 break;
@@ -114,7 +110,6 @@ public class AccountDeafultData : MonoBehaviour
     private void SetUserPlayerPrefs(UserInfo accountInfo)
     {
         string accountJSON = JsonUtility.ToJson(accountInfo);
-        Debug.Log("accountJSON :: " + accountJSON);
         PlayerPrefs.SetString("UserInfo", accountJSON);
         PlayerPrefs.Save(); // 실제로 디스크에 저장하는 명령입니다. 호출하지 않으면 저장이 보장되지 않을 수 있습니다.
     }
@@ -129,8 +124,6 @@ public class AccountDeafultData : MonoBehaviour
             if (json == "" || json == null) return;
 
             loadedData = JsonUtility.FromJson<UserInfo>(json);
-
-            Debug.Log("get playerprefs :: " + json);
         }
     }
 }

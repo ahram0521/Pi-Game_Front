@@ -101,7 +101,6 @@ public class LoadCountryList : MonoBehaviour
 
         int posX = startX + (210 * (lineNumber - 1));
         int posY = (rectHeight * addHeightSize + boxSpace) * -1;
-        //Debug.Log("rectHeight : " + rectHeight + " // flagLine : " + flagLine + " // boxSpace : " + boxSpace);
 
         Vector2 imagePos = new Vector2(posX, posY);
 

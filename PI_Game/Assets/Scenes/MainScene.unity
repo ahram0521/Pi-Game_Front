@@ -1813,7 +1813,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 590326772}
-  sceneName: MyRankScene
+  sceneName: RankingScene
 --- !u!1 &599090864
 GameObject:
   m_ObjectHideFlags: 0

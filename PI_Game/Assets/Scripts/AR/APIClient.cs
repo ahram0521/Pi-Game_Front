@@ -8,6 +8,7 @@ public class APIRequest : MonoBehaviour
     // 대리자 선언
     public delegate void APICallback(string responseData);
 
+    private int myUserSeq;
     private string myCountryCd = null;
     private string apiURL = "http://localhost:8080/api/v1"; // API 엔드포인트 URL
     private string bodyJSON = "";
@@ -15,6 +16,11 @@ public class APIRequest : MonoBehaviour
 
     private APICallback callbackFunction;
     private bool isRequesting = false; // API 요청 중인지 여부를 추적하는 변수
+
+    public void SetMyUserSeq(int userSeq)
+    {
+        myUserSeq = userSeq;
+    }
 
     public void SetMyCountryCd(string cntryCd)
     {
@@ -252,12 +258,7 @@ public class APIRequest : MonoBehaviour
         // API 요청 중 상태를 설정
         isRequesting = true;
 
-        string url = apiURL + "/setting/get/" + "userSeq";
-
-        if (param != "")
-        {
-            url += "?" + param;
-        }
+        string url = apiURL + "/setting/get/" + myUserSeq;
 
         // UnityWebRequest 생성 및 설정
         UnityWebRequest request = UnityWebRequest.Get(url);

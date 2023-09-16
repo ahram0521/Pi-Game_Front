@@ -37,6 +37,8 @@ public class MyDefaultData : MonoBehaviour
         {
             Debug.LogError("AllCountryList is null");
         }
+
+        Debug.Log("settinginfo main userseq :: " + dataManager.settingInfo.userSeq);
     }
 
     // Update is called once per frame

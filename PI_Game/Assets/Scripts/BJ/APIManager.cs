@@ -22,7 +22,7 @@ public class APIManager : MonoBehaviour
     // 사용자 구매 아이템 정보 조회
     public static IEnumerator GetUserItem(string userSeq, string type, Action<string> callback)
     {
-        string url = "http://localhost:8080/api/v1/purchase/list?userSeq=" + userSeq + "&type=" + type;
+        string url = "http://43.201.39.209:5432/api/v1/purchase/list?userSeq=" + userSeq + "&type=" + type;
 
         // UnityWebRequest 생성 및 설정
         UnityWebRequest request = UnityWebRequest.Get(url);
@@ -46,7 +46,7 @@ public class APIManager : MonoBehaviour
     // 사용자 세팅 정보 조회
     public static IEnumerator GetUserSetting(string userSeq, Action<string> callback)
     {
-        string url = "http://localhost:8080/api/v1/setting/get/" + userSeq;
+        string url = "http://43.201.39.209:5432/api/v1/setting/get/" + userSeq;
 
         // UnityWebRequest 생성 및 설정
         UnityWebRequest request = UnityWebRequest.Get(url);
@@ -77,7 +77,7 @@ public class APIManager : MonoBehaviour
 
         string json = "{\"userSeq\": \"" + userSeq + "\", \"goodsType\": \"" + goodsType + "\", \"productId\": \"" + productId + "\"}";
 
-        UnityWebRequest request = new UnityWebRequest("http://localhost:8080/api/v1/purchase/product", "POST");
+        UnityWebRequest request = new UnityWebRequest("http://43.201.39.209:5432/api/v1/purchase/product", "POST");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
         request.downloadHandler = new DownloadHandlerBuffer();
@@ -94,7 +94,7 @@ public class APIManager : MonoBehaviour
             yield break;
         }
 
-        string url = "http://localhost:8080/api/v1/setting/ads?userSeq=" + StoreManager.userSeq;
+        string url = "http://43.201.39.209:5432/api/v1/setting/ads?userSeq=" + StoreManager.userSeq;
 
         UnityWebRequest request = new UnityWebRequest(url, "PUT");
         request.downloadHandler = new DownloadHandlerBuffer();
@@ -115,7 +115,7 @@ public class APIManager : MonoBehaviour
         // string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"keypadSeq\": \"" + StoreManager.settingInfo.data.keypadSeq.ToString() + "\", \"themeSeq\": \"" + StoreManager.settingInfo.data.themeSeq.ToString() + "\"}";
         string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"keypadSeq\": \"" + DataManager.Instance.settingInfo.keypadSeq.ToString() + "\", \"themeSeq\": \"" + DataManager.Instance.settingInfo.themeSeq.ToString() + "\"}";
 
-        UnityWebRequest request = new UnityWebRequest("http://localhost:8080/api/v1/setting/update", "PUT");
+        UnityWebRequest request = new UnityWebRequest("http://43.201.39.209:5432/api/v1/setting/update", "PUT");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
         request.downloadHandler = new DownloadHandlerBuffer();

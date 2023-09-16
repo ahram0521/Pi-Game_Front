@@ -75,9 +75,6 @@ public class IAPManager : MonoBehaviour, IStoreListener
     {
         var product = args.purchasedProduct;
 
-        // int userSeqInt = DataManager.Instance.userInfo.userSeq;
-        // string userSeq = DataManager.Instance.userInfo.userSeq.ToString();
-        // string userSeq = "47";
         string productId = product.definition.id;
         string productType = "AD";
         if (Array.Exists(itemKeyapdIds, i => i.Equals(productId))) {
@@ -112,24 +109,25 @@ public class IAPManager : MonoBehaviour, IStoreListener
             txtObj.GetComponent<TextMeshProUGUI>().color = new Color32(0, 68, 125, 255);
         }
 
-        // if (product.hasReceipt) {
-        //     var receiptDict = Json.Deserialize(product.receipt) as Dictionary<string, object>;
-        //     string payload = (string)receiptDict["Payload"];
+        if (product.hasReceipt) {
+            var receiptDict = Json.Deserialize(product.receipt) as Dictionary<string, object>;
+            string payload = (string)receiptDict["Payload"];
 
-        //     var payloadDict = Json.Deserialize(payload) as Dictionary<string, object>;
-        //     string json = (string)payloadDict["json"];
+            var payloadDict = Json.Deserialize(payload) as Dictionary<string, object>;
+            string json = (string)payloadDict["json"];
 
-        //     var result = Json.Deserialize(json) as Dictionary<string, object>;
+            var result = Json.Deserialize(json) as Dictionary<string, object>;
 
-        //     string orderId = result["orderId"] as string;
-        //     string productId = result["productId"] as string;
-        //     long purchaseTime = (long)result["purchaseTime"];
-        //     int purchaseState = (int)(long)result["purchaseState"];
-        //     string developerPayload = result["developerPayload"] as string;
-        //     string purchaseToken = result["purchaseToken"] as string;
+            string orderId = result["orderId"] as string;
+            // string productId = result["productId"] as string;
+            string purchaseToken = result["purchaseToken"] as string;
+            long longPurchaseTime = (long)result["purchaseTime"];
+            System.DateTime dateTime = new System.DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
+            dateTime = dateTime.AddSeconds(longPurchaseTime).ToLocalTime();
+            string purchaseTime = dateTime.ToString("yyyy-MM-ddTHH:mm:ss.fff");
 
-        //     Debug.Log("Order ID: " + orderId);
-        // }
+            StartCoroutine(APIManager.SendPurchaseInfo(productType, productId, orderId, purchaseToken, purchaseTime));
+        }
 
         return PurchaseProcessingResult.Complete;
     }

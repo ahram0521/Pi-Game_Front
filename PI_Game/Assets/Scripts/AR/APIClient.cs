@@ -10,7 +10,7 @@ public class APIRequest : MonoBehaviour
 
     private int myUserSeq;
     private string myCountryCd = null;
-    private string apiURL = "http://localhost:8080/api/v1"; // API 엔드포인트 URL
+    private string apiURL = "http://43.201.39.209:5432/api/v1"; // API 엔드포인트 URL
     private string bodyJSON = "";
     private string param = "";
 

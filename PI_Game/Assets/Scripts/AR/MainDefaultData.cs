@@ -30,6 +30,8 @@ public class MyDefaultData : MonoBehaviour
             Debug.Log("set datamanager");
             myCountry = dataManager.GetCountryByCode(myData.cntryCd);
 
+            dataManager.SetSettingInfo(myData.userSeq);
+
             SetCountryScore();
             SetMyCountryScore();
         }
@@ -37,8 +39,6 @@ public class MyDefaultData : MonoBehaviour
         {
             Debug.LogError("AllCountryList is null");
         }
-
-        Debug.Log("settinginfo main userseq :: " + dataManager.settingInfo.userSeq);
     }
 
     // Update is called once per frame

@@ -75,8 +75,8 @@ public class APIManager : MonoBehaviour
             yield break;
         }
 
-        string json = "{\"userSeq\": \"" + DataManager.Instance.userInfo.userSeq + "\", \"goodsType\": \"" + goodsType + "\", \"productId\": \"" + productId + "\", \"orderId\": \"" + orderId + "\", \"trxToken\": \"" + trxToken + "\", \"purchaseDt\": \"" + purchaseDt + "\"}";
-        // string json = "{\"userSeq\": \"" + DataManager.Instance.userInfo.userSeq + "\", \"goodsType\": \"" + goodsType + "\", \"productId\": \"" + productId + "\", \"orderId\": \"" + orderId + "\", \"trxToken\": \"" + trxToken + "\"}";
+        string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"goodsType\": \"" + goodsType + "\", \"productId\": \"" + productId + "\", \"orderId\": \"" + orderId + "\", \"trxToken\": \"" + trxToken + "\", \"purchaseDt\": \"" + purchaseDt + "\"}";
+        // string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"goodsType\": \"" + goodsType + "\", \"productId\": \"" + productId + "\", \"orderId\": \"" + orderId + "\", \"trxToken\": \"" + trxToken + "\"}";
 
         UnityWebRequest request = new UnityWebRequest("http://43.201.39.209:5432/api/v1/purchase/trx", "POST");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);

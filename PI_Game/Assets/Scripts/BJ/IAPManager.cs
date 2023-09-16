@@ -75,9 +75,6 @@ public class IAPManager : MonoBehaviour, IStoreListener
     {
         var product = args.purchasedProduct;
 
-        // int userSeqInt = DataManager.Instance.userInfo.userSeq;
-        // string userSeq = DataManager.Instance.userInfo.userSeq.ToString();
-        // string userSeq = "47";
         string productId = product.definition.id;
         string productType = "AD";
         if (Array.Exists(itemKeyapdIds, i => i.Equals(productId))) {

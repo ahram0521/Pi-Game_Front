@@ -245,4 +245,43 @@ public class APIRequest : MonoBehaviour
         // API 요청 완료 후 상태를 해제
         isRequesting = false;
     }
+
+    // 사용자 세팅 API 조회 
+    IEnumerator SendUserSettingAPIRequest()
+    {
+        // API 요청 중 상태를 설정
+        isRequesting = true;
+
+        string url = apiURL + "/setting/get/" + "userSeq";
+
+        if (param != "")
+        {
+            url += "?" + param;
+        }
+
+        // UnityWebRequest 생성 및 설정
+        UnityWebRequest request = UnityWebRequest.Get(url);
+        request.SetRequestHeader("Content-Type", "application/json"); // JSON 데이터라고 알려줌
+
+        // API 요청 보내기
+        yield return request.SendWebRequest();
+
+        if (request.result != UnityWebRequest.Result.Success)
+        {
+            // 네트워크 오류 또는 HTTP 오류 처리
+            Debug.LogError("API 요청 오류: " + request.error);
+
+            callbackFunction(null); // null 데이터를 콜백에 전달
+        }
+        else
+        {
+            // API 응답 처리
+            string responseJSON = request.downloadHandler.text;
+
+            callbackFunction(responseJSON); // 응답 데이터를 콜백에 전달
+        }
+
+        // API 요청 완료 후 상태를 해제
+        isRequesting = false;
+    }
 }

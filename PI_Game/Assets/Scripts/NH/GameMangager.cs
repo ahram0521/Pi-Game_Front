@@ -329,7 +329,7 @@ public class GameManager : MonoBehaviour
 
         string json = "{\"userSeq\": \"" + userSeq + "\", \"score\": " + finalScore.ToString() + "}";
 
-        UnityWebRequest request = new UnityWebRequest("http://localhost:8080/api/v1/game/score/create", "POST");
+        UnityWebRequest request = new UnityWebRequest("http://43.201.39.209:5432/api/v1/game/score/create", "POST");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
         request.downloadHandler = new DownloadHandlerBuffer();

@@ -106,12 +106,14 @@ public class APIManager : MonoBehaviour
     // 아이템 적용 정보 전송
     public static IEnumerator SendItemSetting()
     {
-        if (string.IsNullOrEmpty(StoreManager.userSeq) || string.IsNullOrEmpty(StoreManager.settingInfo.data.keypadSeq.ToString()) || string.IsNullOrEmpty(StoreManager.settingInfo.data.themeSeq.ToString()))
+        // if (string.IsNullOrEmpty(StoreManager.userSeq) || string.IsNullOrEmpty(StoreManager.settingInfo.data.keypadSeq.ToString()) || string.IsNullOrEmpty(StoreManager.settingInfo.data.themeSeq.ToString()))
+        if (string.IsNullOrEmpty(StoreManager.userSeq) || string.IsNullOrEmpty(DataManager.Instance.settingInfo.keypadSeq.ToString()) || string.IsNullOrEmpty(DataManager.Instance.settingInfo.themeSeq.ToString()))
         {
             yield break;
         }
 
-        string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"keypadSeq\": \"" + StoreManager.settingInfo.data.keypadSeq.ToString() + "\", \"themeSeq\": \"" + StoreManager.settingInfo.data.themeSeq.ToString() + "\"}";
+        // string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"keypadSeq\": \"" + StoreManager.settingInfo.data.keypadSeq.ToString() + "\", \"themeSeq\": \"" + StoreManager.settingInfo.data.themeSeq.ToString() + "\"}";
+        string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"keypadSeq\": \"" + DataManager.Instance.settingInfo.keypadSeq.ToString() + "\", \"themeSeq\": \"" + DataManager.Instance.settingInfo.themeSeq.ToString() + "\"}";
 
         UnityWebRequest request = new UnityWebRequest("http://localhost:8080/api/v1/setting/update", "PUT");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);

@@ -471,7 +471,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 37bd927b1bda04e7aaffdff0c2f1e881, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -1673,8 +1673,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d05868d4e52c4ddeb3d2de8f1d3c01a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bgm_slider: {fileID: 1755157454}
-  sfx_slider: {fileID: 209208579}
   main_clip: {fileID: 8300000, guid: 37bd927b1bda04e7aaffdff0c2f1e881, type: 3}
   ingame_clip: {fileID: 8300000, guid: 17de1c98441b642108c5c2396e5f79d1, type: 3}
   keypad_clip: {fileID: 8300000, guid: 86ea0e079e032413da81d4053aec4669, type: 3}
@@ -4813,7 +4811,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 86ea0e079e032413da81d4053aec4669, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 0
   Mute: 0

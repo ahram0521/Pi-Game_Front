@@ -47,13 +47,11 @@ public class GameManager : MonoBehaviour
 
     private void UpdateUserSettings()
     {
-        /*
-        int keypadSeq = SettingsManager.Instance.keypadSeq;
-        int themeSeq = SettingsManager.Instance.themeSeq;
-        */
+        int keypadSeq = DataManager.Instance.settingInfo.keypadSeq;
+        int themeSeq = DataManager.Instance.settingInfo.themeSeq;
 
-        int keypadSeq = 103;
-        int themeSeq = 203;
+        Debug.Log(keypadSeq);
+        Debug.Log(themeSeq);
 
         SetKeypad(keypadSeq - 101);
         SetTheme(themeSeq - 201);
@@ -297,8 +295,7 @@ public class GameManager : MonoBehaviour
 
             Button continueBtn = gameOverPopup.transform.Find("ContinueBtn").GetComponent<Button>();
             continueBtn.onClick.AddListener(() => {
-                //if (SettingsManager.Instance.removeAds == "y")
-                if (false)
+                if (DataManager.Instance.settingInfo.adsYn == "N")
                 {
                     GameManager gameManager = FindObjectOfType<GameManager>();
                     if (gameManager != null)

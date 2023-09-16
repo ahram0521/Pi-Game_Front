@@ -12,6 +12,17 @@ public class UserInfo
     public string uuid;
 }
 
+// 사용자의 세팅 정보
+[System.Serializable]
+public class SettingInfo
+{
+    public int settingSeq;
+    public int userSeq;
+    public int keypadSeq;
+    public int themeSeq;
+    public string adsYn;
+}
+
 // 싱글톤 패턴을 사용하여 데이터 관리
 public class DataManager : MonoBehaviour
 {

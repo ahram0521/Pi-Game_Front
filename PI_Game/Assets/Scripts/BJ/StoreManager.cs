@@ -35,9 +35,8 @@ public class ItemInfo
 
 public class StoreManager : MonoBehaviour
 {
-    // public static string userSeq = "47";
-    public static string userSeq = DataManager.Instance.userInfo.userSeq.ToString();
-    // public static SettingResponse settingInfo;
+    private static int userSeqInt = DataManager.Instance.userInfo.userSeq;
+    public static string userSeq = userSeqInt.ToString();
 
     // Start is called before the first frame update
     void Start()

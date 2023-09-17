@@ -67,6 +67,26 @@ public class APIManager : MonoBehaviour
         }
     }
 
+    // 구매 정보 전송
+    public static IEnumerator SendPurchaseInfo(string goodsType, string productId, string orderId, string trxToken, string purchaseDt)
+    {
+        if (string.IsNullOrEmpty(goodsType) || string.IsNullOrEmpty(productId) || string.IsNullOrEmpty(orderId) || string.IsNullOrEmpty(trxToken) || string.IsNullOrEmpty(purchaseDt))
+        {
+            yield break;
+        }
+
+        string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"goodsType\": \"" + goodsType + "\", \"productId\": \"" + productId + "\", \"orderId\": \"" + orderId + "\", \"trxToken\": \"" + trxToken + "\", \"purchaseDt\": \"" + purchaseDt + "\"}";
+        // string json = "{\"userSeq\": \"" + StoreManager.userSeq + "\", \"goodsType\": \"" + goodsType + "\", \"productId\": \"" + productId + "\", \"orderId\": \"" + orderId + "\", \"trxToken\": \"" + trxToken + "\"}";
+
+        UnityWebRequest request = new UnityWebRequest("http://43.201.39.209:5432/api/v1/purchase/trx", "POST");
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
+        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        request.downloadHandler = new DownloadHandlerBuffer();
+        request.SetRequestHeader("Content-Type", "application/json");
+
+        yield return request.SendWebRequest();
+    }
+
     // 아이템 구매 정보 전송
     public static IEnumerator SendPurchaseItem(string userSeq, string goodsType, string productId)
     {

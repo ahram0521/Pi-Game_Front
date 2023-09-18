@@ -30,8 +30,6 @@ public class AccountDeafultData : MonoBehaviour
         // DataManager 싱글톤 인스턴스에 접근
         dataManager = DataManager.Instance;
 
-        PlayerPrefs.DeleteKey("UserInfo");
-
         LoadUserDataPlayerPrefs();
 
         if (loadedData != null)

@@ -47,7 +47,8 @@ public class GameManager : MonoBehaviour
 
     private void UpdateUserSettings()
     {
-        if (DataManager.Instance.settingInfo != null)
+        if (DataManager.Instance.settingInfo.keypadSeq != 0
+            && DataManager.Instance.settingInfo.themeSeq != 0)
         {
             int keypadSeq = DataManager.Instance.settingInfo.keypadSeq;
             int themeSeq = DataManager.Instance.settingInfo.themeSeq;

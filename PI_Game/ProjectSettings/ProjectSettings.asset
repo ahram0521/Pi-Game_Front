@@ -133,7 +133,7 @@ PlayerSettings:
   vulkanEnableLateAcquireNextImage: 0
   vulkanEnableCommandBufferRecycling: 1
   loadStoreDebugModeEnabled: 0
-  bundleVersion: 2.2
+  bundleVersion: 2.5
   preloadedAssets:
   - {fileID: 8303221372327651948, guid: 880ff1b5458c07640a0e691c0d57b956, type: 2}
   - {fileID: 11400000, guid: 6a6b7ea904269f24d8b9e5648d5c624c, type: 2}
@@ -168,7 +168,7 @@ PlayerSettings:
     iPhone: 0
     tvOS: 0
   overrideDefaultApplicationIdentifier: 1
-  AndroidBundleVersionCode: 8
+  AndroidBundleVersionCode: 11
   AndroidMinSdkVersion: 22
   AndroidTargetSdkVersion: 33
   AndroidPreferredInstallLocation: 1

@@ -35,7 +35,7 @@ public class DataManager : MonoBehaviour
     private Dictionary<string, AllCountryList> allCountryDic;
     private UserInfo accountData;
 
-    public void Start()
+    public void Awake()
     {
         // 인스턴스가 없을 경우 새로 생성
         if (instance == null)

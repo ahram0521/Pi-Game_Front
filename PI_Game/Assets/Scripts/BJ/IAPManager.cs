@@ -109,25 +109,25 @@ public class IAPManager : MonoBehaviour, IStoreListener
             txtObj.GetComponent<TextMeshProUGUI>().color = new Color32(0, 68, 125, 255);
         }
 
-        if (product.hasReceipt) {
-            var receiptDict = Json.Deserialize(product.receipt) as Dictionary<string, object>;
-            string payload = (string)receiptDict["Payload"];
+        // if (product.hasReceipt) {
+        //     var receiptDict = Json.Deserialize(product.receipt) as Dictionary<string, object>;
+        //     string payload = (string)receiptDict["Payload"];
 
-            var payloadDict = Json.Deserialize(payload) as Dictionary<string, object>;
-            string json = (string)payloadDict["json"];
+        //     var payloadDict = Json.Deserialize(payload) as Dictionary<string, object>;
+        //     string json = (string)payloadDict["json"];
 
-            var result = Json.Deserialize(json) as Dictionary<string, object>;
+        //     var result = Json.Deserialize(json) as Dictionary<string, object>;
 
-            string orderId = result["orderId"] as string;
-            // string productId = result["productId"] as string;
-            string purchaseToken = result["purchaseToken"] as string;
-            long longPurchaseTime = (long)result["purchaseTime"];
-            System.DateTime dateTime = new System.DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
-            dateTime = dateTime.AddSeconds(longPurchaseTime).ToLocalTime();
-            string purchaseTime = dateTime.ToString("yyyy-MM-ddTHH:mm:ss.fff");
+        //     string orderId = result["orderId"] as string;
+        //     // string productId = result["productId"] as string;
+        //     string purchaseToken = result["purchaseToken"] as string;
+        //     long longPurchaseTime = (long)result["purchaseTime"];
+        //     System.DateTime dateTime = new System.DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
+        //     dateTime = dateTime.AddSeconds(longPurchaseTime).ToLocalTime();
+        //     string purchaseTime = dateTime.ToString("yyyy-MM-ddTHH:mm:ss.fff");
 
-            StartCoroutine(APIManager.SendPurchaseInfo(productType, productId, orderId, purchaseToken, purchaseTime));
-        }
+        //     StartCoroutine(APIManager.SendPurchaseInfo(productType, productId, orderId, purchaseToken, purchaseTime));
+        // }
 
         return PurchaseProcessingResult.Complete;
     }

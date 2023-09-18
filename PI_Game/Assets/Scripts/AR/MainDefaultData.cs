@@ -12,6 +12,7 @@ public class MyDefaultData : MonoBehaviour
     private DateTime lastUpdate;
     private DataManager dataManager;
     private UserInfo myData;
+    private bool isSendUserApi = false;
 
     // Start is called before the first frame update
     void Start()
@@ -25,25 +26,42 @@ public class MyDefaultData : MonoBehaviour
 
         lastUpdate = DateTime.Now;
 
-        if (dataManager.GetAllCountryList() != null)
+        // userSeq 세팅값을 불러오지 못 할 경우 api 조회 
+        if (myData == null || myData.userSeq == 0)
         {
-            Debug.Log("set datamanager");
-            myCountry = dataManager.GetCountryByCode(myData.cntryCd);
+            //isSendUserApi = true;
 
-            dataManager.SetSettingInfo(myData.userSeq);
-
-            SetCountryScore();
-            SetMyCountryScore();
-        }
-        else
+            //SetUserInfoInMain();
+        } else
         {
-            Debug.LogError("AllCountryList is null");
+            if (dataManager.GetAllCountryList() != null)
+            {
+                Debug.Log("set datamanager");
+                myCountry = dataManager.GetCountryByCode(myData.cntryCd);
+
+                dataManager.SetSettingInfo(myData.userSeq);
+
+                SetCountryScore();
+                SetMyCountryScore();
+            } else
+            {
+                Debug.LogError("AllCountryList is null");
+            }
         }
+
     }
 
     // Update is called once per frame
     void Update()
     {
+        // userSeq 세팅값을 불러오지 못 할 경우 api 조회 
+        if (isSendUserApi == false && (myData == null || myData.userSeq == 0))
+        {
+            isSendUserApi = true;
+
+            SetUserInfoInMain();
+        }
+
         // 자정이거나 마지막 업데이트에서 10분이 지난 경우 랭킹 업데이트
         if (dataManager.IsMidnight() || lastUpdate.AddMinutes(10) <= DateTime.Now)
         {
@@ -52,6 +70,39 @@ public class MyDefaultData : MonoBehaviour
 
             lastUpdate = DateTime.Now;
         }
+    }
+
+    // 메인에서 유저 정보 불러와서 세팅하기 
+    private void SetUserInfoInMain()
+    {
+        isSendUserApi = true;
+
+        // API 데이터 조회 
+        APIRequest apiRequest = apiRequestComponent.GetComponent<APIRequest>();
+
+        apiRequest.SetUserUUID(SystemInfo.deviceUniqueIdentifier);
+
+        apiRequest.SendCountryListAPIReuqestData("SendGetUserAPIRequest", (responseData) =>
+        {
+            UserInfo[] userReponseData = JsonHelper.FromJson<UserInfo>(responseData);
+
+            foreach (UserInfo reponseData in userReponseData)
+            {
+                dataManager.SetUserInfoByApiResponse(reponseData);
+                dataManager.SetSettingInfo(reponseData.userSeq);
+
+                myData = reponseData;
+
+                break;
+            }
+
+            myCountry = dataManager.GetCountryByCode(myData.cntryCd);
+
+            SetCountryScore();
+            SetMyCountryScore();
+
+            isSendUserApi = false;
+        });
     }
 
     private void SetMyCountryScore()

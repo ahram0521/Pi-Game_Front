@@ -78,6 +78,12 @@ public class DataManager : MonoBehaviour
         instance.userInfo = accountData;
     }
 
+    // API에서 조회한 유저데이터로 userInfo 재세팅 
+    public void SetUserInfoByApiResponse(UserInfo userData)
+    {
+        instance.userInfo = userData;
+    }
+
     public void SetAllCountryList()
     {
         // allCountryList 초기화

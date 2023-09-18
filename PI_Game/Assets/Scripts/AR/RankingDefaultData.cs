@@ -202,7 +202,7 @@ public class RankingDefaultData : MonoBehaviour
             rankTextObject.SetActive(false);
         } else
         {
-            TextMeshProUGUI rankTextComponent = textObject.GetComponent<TextMeshProUGUI>();
+            TextMeshProUGUI rankTextComponent = rankTextObject.GetComponent<TextMeshProUGUI>();
 
             rankTextComponent.text = rank.ToString();
             rankMedalObject.SetActive(false);

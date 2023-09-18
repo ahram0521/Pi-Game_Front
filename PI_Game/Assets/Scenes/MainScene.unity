@@ -1325,6 +1325,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   button: {fileID: 260719193}
   sceneName: GameScene
+  useKeypadSound: 1
 --- !u!1 &261716240
 GameObject:
   m_ObjectHideFlags: 0
@@ -1812,6 +1813,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   button: {fileID: 590326772}
   sceneName: RankingScene
+  useKeypadSound: 1
 --- !u!1 &599090864
 GameObject:
   m_ObjectHideFlags: 0
@@ -6386,6 +6388,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   button: {fileID: 2051520913}
   sceneName: StoreScene
+  useKeypadSound: 1
 --- !u!1 &2051767718
 GameObject:
   m_ObjectHideFlags: 0

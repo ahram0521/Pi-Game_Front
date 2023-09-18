@@ -7,6 +7,8 @@ using TMPro;
 
 public class BtnItem : MonoBehaviour
 {
+    private SoundManager soundManager;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -49,13 +51,24 @@ public class BtnItem : MonoBehaviour
             case "Applying":
                 break;
             case "Purchased":
+                if (clickObj.transform.parent.parent.parent.name == "SvKeypadList") {
+                    DataManager.Instance.settingInfo.keypadSeq = int.Parse(clickObj.tag);
+                } else if (clickObj.transform.parent.parent.parent.name == "SvBgList") {
+                    DataManager.Instance.settingInfo.themeSeq = int.Parse(clickObj.tag);
+                }
+                StartCoroutine(APIManager.SendItemSetting());
+
                 Reset();
                 clickObj.GetComponent<Button>().interactable = false;
+                clickObj.transform.GetComponent<Image>().sprite = Resources.Load<Sprite>("Sprite/Frame_CardFrame03_Dim");
                 efctObj.gameObject.SetActive(true);
                 txtObj.GetComponent<TextMeshProUGUI>().text = "Applying";
                 txtObj.GetComponent<TextMeshProUGUI>().font = Resources.Load<TMP_FontAsset>("Font/LilitaOne-Regular Outline_Extended ASCII_120 SDF");
                 txtObj.GetComponent<TextMeshProUGUI>().fontSize = 55;
                 txtObj.GetComponent<TextMeshProUGUI>().color = new Color32(80, 213, 0, 255);
+
+                soundManager = SoundManager.instance;
+                soundManager.PlaySFX("keypad");
                 break;
             default:
                 IAPManager.Instance.Purchase(clickObj.tag);

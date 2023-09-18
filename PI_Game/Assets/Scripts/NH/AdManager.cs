@@ -5,7 +5,8 @@ public class AdManager : MonoBehaviour
 {
     public GameObject failPopupError;
     private RewardedAd rewardedAd;
-    private string _adUnitId = "ca-app-pub-3940256099942544/5224354917";
+    // private string _adUnitId = "ca-app-pub-3940256099942544/5224354917";
+    private string _adUnitId = "ca-app-pub-9066156135695581/9361365253";
 
     private void Start()
     {

@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
     private AdManager adManager;
     public Sprite[] keypadSprites;
     public Sprite[] themeSprites;
-    //private SoundManager soundManager;
+    private SoundManager soundManager;
 
     void Start()
     {
@@ -47,16 +47,19 @@ public class GameManager : MonoBehaviour
 
     private void UpdateUserSettings()
     {
-        /*
-        int keypadSeq = SettingsManager.Instance.keypadSeq;
-        int themeSeq = SettingsManager.Instance.themeSeq;
-        */
+        if (DataManager.Instance.settingInfo.keypadSeq != 0
+            && DataManager.Instance.settingInfo.themeSeq != 0)
+        {
+            int keypadSeq = DataManager.Instance.settingInfo.keypadSeq;
+            int themeSeq = DataManager.Instance.settingInfo.themeSeq;
 
-        int keypadSeq = 103;
-        int themeSeq = 203;
-
-        SetKeypad(keypadSeq - 101);
-        SetTheme(themeSeq - 201);
+            SetKeypad(keypadSeq - 101);
+            SetTheme(themeSeq - 201);
+        }
+        else
+        {
+            GoToHomeScene();
+        }
     }
 
     private void SetKeypad(int keypadSeq)
@@ -68,8 +71,6 @@ public class GameManager : MonoBehaviour
                 Image keypadImg = button.GetComponent<Image>();
                 keypadImg.sprite = keypadSprites[keypadSeq];
                 keypadImg.type = Image.Type.Sliced;
-
-                //button.GetComponent<Image>().sprite = keypadSprites[keypadSeq];
             }
         }
     }
@@ -153,6 +154,9 @@ public class GameManager : MonoBehaviour
 
     IEnumerator StartCountdown()
     {
+        soundManager = SoundManager.instance;
+        soundManager.PlayBGM("ingame");
+
         countObject.SetActive(true);
 
         for (int i = 3; i >= 1; i--)
@@ -167,9 +171,6 @@ public class GameManager : MonoBehaviour
         startObject.SetActive(false);
 
         gameStarted = true;
-
-        //soundManager = SoundManager.instance;
-        //soundManager.PlayBGM("ingame");
     }
 
     private void HighlightNextNumber()
@@ -193,7 +194,7 @@ public class GameManager : MonoBehaviour
 
         ProcessPlayerInput(number);
 
-        //soundManager.PlaySFX("keypad");
+        soundManager.PlaySFX("keypad");
     }
 
     private void StopHighlighting()
@@ -281,8 +282,8 @@ public class GameManager : MonoBehaviour
 
         shadowObject.SetActive(true);
 
-        // string userSeq = DataManager.Instance.userUUID;
-        string userSeq = "7";
+        int userSeqInt = DataManager.Instance.userInfo.userSeq;
+        string userSeq = userSeqInt.ToString();
 
         if (isTimeUp || hasFailedOnce)
         {
@@ -299,8 +300,7 @@ public class GameManager : MonoBehaviour
 
             Button continueBtn = gameOverPopup.transform.Find("ContinueBtn").GetComponent<Button>();
             continueBtn.onClick.AddListener(() => {
-                //if (SettingsManager.Instance.removeAds == "y")
-                if (false)
+                if (DataManager.Instance.settingInfo.adsYn == "N")
                 {
                     GameManager gameManager = FindObjectOfType<GameManager>();
                     if (gameManager != null)
@@ -334,7 +334,7 @@ public class GameManager : MonoBehaviour
 
         string json = "{\"userSeq\": \"" + userSeq + "\", \"score\": " + finalScore.ToString() + "}";
 
-        UnityWebRequest request = new UnityWebRequest("http://localhost:8080/api/v1/game/score/create", "POST");
+        UnityWebRequest request = new UnityWebRequest("http://43.201.39.209:5432/api/v1/game/score/create", "POST");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
         request.downloadHandler = new DownloadHandlerBuffer();
@@ -345,7 +345,8 @@ public class GameManager : MonoBehaviour
 
     public void GoToHomeScene()
     {
-        SceneManager.LoadScene("HomeScene_test");
+        SceneManager.LoadScene("MainScene");
+        soundManager.PlayBGM("main");
     }
 
     public void PauseGame()

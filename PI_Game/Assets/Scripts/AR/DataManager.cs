@@ -35,7 +35,7 @@ public class DataManager : MonoBehaviour
     private Dictionary<string, AllCountryList> allCountryDic;
     private UserInfo accountData;
 
-    public void Awake()
+    public void Start()
     {
         // 인스턴스가 없을 경우 새로 생성
         if (instance == null)
@@ -84,7 +84,7 @@ public class DataManager : MonoBehaviour
         instance.userInfo = userData;
     }
 
-    public void SetAllCountryList()
+    public void SetAllCountryList(Action onCompleteCallback = null)
     {
         // allCountryList 초기화
         if (allCountryList == null)
@@ -104,6 +104,8 @@ public class DataManager : MonoBehaviour
                 {
                     allCountryDic.Add(country.code, country);
                 }
+
+                onCompleteCallback?.Invoke();
             });
         }
     }

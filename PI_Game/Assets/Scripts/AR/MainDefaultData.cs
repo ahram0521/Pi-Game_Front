@@ -29,12 +29,25 @@ public class MyDefaultData : MonoBehaviour
         // userSeq 세팅값을 불러오지 못 할 경우 api 조회 
         if (myData == null || myData.userSeq == 0)
         {
-            //isSendUserApi = true;
+            isSendUserApi = true;
 
-            //SetUserInfoInMain();
+            SetUserInfoInMain();
         } else
         {
-            if (dataManager.GetAllCountryList() != null)
+            if (dataManager.GetAllCountryList() == null)
+            {
+                Debug.Log("AllCountryList is null");
+
+                dataManager.SetAllCountryList(() =>
+                {
+                    myCountry = dataManager.GetCountryByCode(myData.cntryCd);
+
+                    dataManager.SetSettingInfo(myData.userSeq);
+
+                    SetCountryScore();
+                    SetMyCountryScore();
+                });
+            } else
             {
                 Debug.Log("set datamanager");
                 myCountry = dataManager.GetCountryByCode(myData.cntryCd);
@@ -43,9 +56,6 @@ public class MyDefaultData : MonoBehaviour
 
                 SetCountryScore();
                 SetMyCountryScore();
-            } else
-            {
-                Debug.LogError("AllCountryList is null");
             }
         }
 

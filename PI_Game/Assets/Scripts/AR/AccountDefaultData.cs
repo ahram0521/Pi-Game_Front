@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Linq;
 
 public class AccountDeafultData : MonoBehaviour
 {
@@ -15,10 +16,12 @@ public class AccountDeafultData : MonoBehaviour
 
     public GameObject apiRequestComponent;
 
-    public TextMeshProUGUI myName;
+    public TMP_InputField myName;
     public Text myCountry;
     public Button JoinBtn;
     public TextMeshProUGUI checkInternet;
+
+    private Text EngNamePlz;
 
     private DataManager dataManager;
 
@@ -29,6 +32,8 @@ public class AccountDeafultData : MonoBehaviour
     {
         // DataManager 싱글톤 인스턴스에 접근
         dataManager = DataManager.Instance;
+
+        EngNamePlz = GameObject.Find("InputNamePlz").GetComponent<Text>();
 
         LoadUserDataPlayerPrefs();
 
@@ -54,7 +59,15 @@ public class AccountDeafultData : MonoBehaviour
 
         Debug.Log("click button");
 
-        if (nameVal == "" || countryVal == "")
+        if (nameVal.All(char.IsWhiteSpace) || string.IsNullOrWhiteSpace(nameVal))
+        {
+            EngNamePlz.text = "Please Enter English Name";
+            return;
+        }
+
+        EngNamePlz.text = "";
+
+        if (countryVal == "")
         {
             return;
         }

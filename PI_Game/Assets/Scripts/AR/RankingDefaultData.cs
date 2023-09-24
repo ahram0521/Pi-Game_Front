@@ -196,8 +196,15 @@ public class RankingDefaultData : MonoBehaviour
             // Resource 폴더에서 이미지 로드
             string imageUrl = "RankMedal/Medal_Icon_" + rank;
             Sprite sprite = Resources.Load<Sprite>(imageUrl);
+
             // 이미지 설정
             rankMedalImage.sprite = sprite;
+
+            // GameObject의 RectTransform 컴포넌트 가져오기
+            RectTransform parentRectTransform = rankMedalImage.GetComponent<RectTransform>();
+
+            // 새로운 너비와 높이를 설정
+            parentRectTransform.sizeDelta = new Vector2((int)sprite.texture.width + 14, parentRectTransform.rect.height);
 
             rankTextObject.SetActive(false);
         } else
